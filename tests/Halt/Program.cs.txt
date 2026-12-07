@@ -1,0 +1,74 @@
+using System;
+using AiTerra;
+
+public static class Program
+{
+    static int pass, fail;
+    static void Test(string name, Action run)
+    {
+        try { run(); pass++; Console.WriteLine("PASS " + name); }
+        catch(Exception e) { fail++; Console.WriteLine("FAIL " + name + ": " + e.Message); }
+    }
+    static void Check(bool value) { if(!value) throw new Exception("mode contract violated"); }
+    public static int Main()
+    {
+        Test("internal stop preserves automatic mode", () => { Manual.On=false; Halt.All(); Check(!Manual.On); });
+        Test("internal stop preserves intentional manual mode", () => { Manual.On=true; Halt.All(); Check(Manual.On); });
+        Test("oxygen reflection call does not disable automation", () => {
+            Manual.On=false; var method=typeof(Halt).GetMethod("All",Type.EmptyTypes); Check(method!=null);
+            method.Invoke(null,null); Check(!Manual.On);
+        });
+        Test("explicit chat halt still pauses automation", () => {
+            Manual.On=false; new HaltCommand().Action(new Terraria.ModLoader.CommandCaller(), "halt", Array.Empty<string>()); Check(Manual.On);
+        });
+        Test("dedicated user-stop API pauses automation", () => {
+            Manual.On=false; var method=typeof(Halt).GetMethod("AllAndPause",Type.EmptyTypes); Check(method!=null);
+            method.Invoke(null,null); Check(Manual.On);
+        });
+        Test("internal stop never undoes user's manual override", () => {
+            Manual.On=true; for(int i=0;i<3;i++) Halt.All(); Check(Manual.On);
+        });
+        Test("internal stop still cancels lighting and navigation", () => {
+            AutoLighting.OwnsControls=true; int before=AiTerra.Nav.Game.NavRunner.Cancelled;
+            Halt.All(); Check(!AutoLighting.OwnsControls && AiTerra.Nav.Game.NavRunner.Cancelled==before+1);
+        });
+        Console.WriteLine($"pass={pass} fail={fail}"); return fail==0?0:1;
+    }
+}
+
+// External subsystems are inert. The real production Halt/command methods above are under test.
+namespace Terraria.ModLoader
+{
+    public enum CommandType { Chat }
+    public class CommandCaller { public void Reply(string text) { } }
+    public abstract class ModCommand
+    {
+        public abstract CommandType Type {get;}
+        public abstract string Command {get;}
+        public abstract string Description {get;}
+        public abstract void Action(CommandCaller caller,string input,string[] args);
+    }
+}
+namespace AiTerra
+{
+    public static class Manual { public static bool On; }
+    public static class AgentNetwork { public static bool CanAutomate=true; }
+    public static class DiagLog { public static void Write(string text) {} }
+    public static class AutoLighting { public static bool OwnsControls; public static void Stop()=>OwnsControls=false; }
+    public class Subsystem { public static bool IsRunning, IsActive, Active; public static void Stop() {} public static void StopNav() {} public static void Reset() {} }
+    public class NativeAgent:Subsystem {} public class StartRun:Subsystem {} public class Excavate:Subsystem {}
+    public class SkyRoad:Subsystem {} public class StorageRoom:Subsystem {} public class HellBridge:Subsystem {}
+    public class WofPrep:Subsystem {} public class DeckBuilder:Subsystem {} public class HellDeck:Subsystem {}
+    public class HouseBuilder:Subsystem {} public class BridgeStart:Subsystem {} public class BridgeBuilder:Subsystem {}
+    public class TreasureGrab:Subsystem {} public class RecedingNav:Subsystem {} public class StateSpacePlanner:Subsystem {}
+    public class NavCoordinator:Subsystem {} public class PlaceAnywhere:Subsystem {} public class PlaceAction:Subsystem {}
+    public class PlaceWalls:Subsystem {} public class PillarUp:Subsystem {} public class PlatformDown:Subsystem {}
+    public class RopeLadder:Subsystem {} public class RopeDown:Subsystem {} public class SettleAt:Subsystem {}
+    public class HopUp:Subsystem {} public class DropDown:Subsystem {} public class WalkPlace:Subsystem {}
+    public class MineCoordinator:Subsystem {} public class ItemUseCoordinator:Subsystem {} public class SkillExecutor:Subsystem {}
+    public class ActExecutor:Subsystem {} public class AxisLock:Subsystem {} public class GreedPickup:Subsystem {}
+}
+namespace AiTerra.Nav.Game
+{
+    public static class NavRunner { public static int Cancelled; public static void Cancel()=>Cancelled++; }
+}

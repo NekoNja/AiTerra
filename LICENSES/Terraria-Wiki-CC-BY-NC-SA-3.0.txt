@@ -1,0 +1,19 @@
+Data/class_setups.json, and the stage and "wiki best / wiki recommended" marks in
+Data/weapon_priority.json, are adapted from the Terraria Wiki page
+"Guide:Class setups" (Chinese edition: https://terraria.wiki.gg/zh/wiki/Guide:职业设置,
+fetched 2026-11-14). Attribution: the Terraria Wiki contributors.
+
+Terraria Wiki content is licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0):
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+CC BY-NC-SA 3.0 allows adaptations to be licensed under a later version with the
+same license elements, so these adapted data files are distributed with the rest
+of this repository under CC BY-NC-SA 4.0. Item names are as shown in the game
+(Terraria (c) Re-Logic).
+
+---
+
+Data/class_setups.json 以及 Data/weapon_priority.json 里的阶段划分和「wiki 最佳 / wiki 推荐」
+标记改编自泰拉瑞亚 Wiki「职业设置」页(2026-11-14 获取),署名:泰拉瑞亚 Wiki 贡献者。
+Wiki 内容按 CC BY-NC-SA 3.0 许可;3.0 允许改编作品以相同要素的更高版本发布,
+所以这两份数据随本仓库一起按 CC BY-NC-SA 4.0 发布。

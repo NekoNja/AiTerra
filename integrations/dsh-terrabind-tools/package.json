@@ -1,0 +1,30 @@
+{
+  "name": "dsh-terrabind-tools",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness 插件：把 Ai terra（AiTerra）泰拉瑞亚模组的本机 HTTP 接口包成 tb_* 工具，带事件流、长任务等待、一键本机联机。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "terraria", "tmodloader", "aiterra"],
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": ["lib", "cordis.patch.yml", "MANUAL.md", "README.md"],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": { "optional": true }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+#if DAY2_LIVE_TEST
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace AiTerra
+{
+    internal sealed class Day2LiveBoot : ModSystem
+    {
+        bool _prepared;
+        public override void OnWorldLoad() => _prepared=false;
+        public override void PostUpdateEverything()
+        {
+            if(_prepared || Main.gameMenu || Main.LocalPlayer == null || !Main.LocalPlayer.active)return;
+            _prepared=true;
+            Day2LiveFixture.Prepare();
+        }
+    }
+    // Compiled only in the test package; never present in production. Uses a copied save directory.
+    internal static class Day2LiveFixture
+    {
+        static int _sx, _ground, _merchant, _nurse, _goblin, _oldMan, _far;
+        static int _boundWizard=-1,_boundMech=-1,_boundGoblin=-1;
+        static bool _pick55, _pick65;
+        public static object Prepare()
+        {
+            if (!Main.SavePath.Contains("day2", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Isolated test save required");
+            Halt.All(); NativeAgent.Stop();
+            Config.I.AgentEnabled = false; Config.I.AlwaysGillsAndShine = false;
+            Combat.Enabled = false; Dodge.Enabled = false; Manual.On = true;
+            var p = Main.LocalPlayer;
+            _boundWizard=_boundMech=_boundGoblin=-1;
+            p.dead=false;p.ghost=false;p.respawnTimer=0;p.difficulty=0;p.active=true;
+            _sx = Main.spawnTileX; _ground = Main.spawnTileY;
+            for (int x = _sx - 55; x <= _sx + 60; x++)
+                for (int y = _ground - 25; y <= _ground + 12; y++)
+                {
+                    var t = Main.tile[x,y]; t.ClearEverything();
+                    if (y >= _ground) { t.HasTile = true; t.TileType = TileID.Dirt; }
+                }
+            p.position = new Vector2(_sx*16, _ground*16-p.height);
+            p.velocity = Vector2.Zero; p.fallStart = _ground; p.immune = true; p.immuneTime = 36000;
+            p.statLife = 50;
+            p.chest = -1; p.SetTalkNPC(-1); Main.SetNPCShopIndex(0); Main.mouseItem = new Item();
+            Main.playerInventory = false; Main.autoPause = false;
+            for(int i=0;i<p.inventory.Length;i++)p.inventory[i]=new Item();
+            void Give(int slot,int type,int count=1){p.inventory[slot].SetDefaults(type);p.inventory[slot].stack=count;}
+            Give(0,ItemID.CopperShortsword); Give(1,ItemID.WorkBench,2); Give(2,ItemID.StoneBlock,99);
+            Give(3,ItemID.StickyBomb,20); Give(4,ItemID.CopperPickaxe); Give(5,ItemID.GoldPickaxe); Give(6,ItemID.NightmarePickaxe);
+            Give(7,ItemID.IronAnvil); Give(8,ItemID.Torch,99); Give(9,ItemID.WoodPlatform,99);
+            Give(10,ItemID.GoldCoin,100); Give(35,ItemID.DirtBlock,3000);
+            p.selectedItem=0;
+            foreach(var npc in Main.npc)if(npc!=null)npc.active=false;
+            foreach(var proj in Main.projectile)if(proj!=null)proj.active=false;
+            int Spawn(int type,int dx)=>NPC.NewNPC(p.GetSource_Misc("Day2LiveTest"),(_sx+dx)*16,(_ground-1)*16,type);
+            _merchant=Spawn(NPCID.Merchant,-3);_nurse=Spawn(NPCID.Nurse,-2);_goblin=Spawn(NPCID.GoblinTinkerer,-1);_oldMan=Spawn(NPCID.OldMan,-4);_far=Spawn(NPCID.Merchant,30);
+            Main.dayTime=false;Main.time=0;
+            var tile=Main.tile[_sx+40,_ground];tile.HasTile=true;tile.TileType=TileID.Ebonstone;
+            _pick55=DigTable.FramesWith(tile,_sx+40,_ground,p.inventory[5],1)>=DigTable.Unmineable;
+            _pick65=DigTable.FramesWith(tile,_sx+40,_ground,p.inventory[6],1)<DigTable.Unmineable;
+            Recipe.FindRecipes();
+            return Info();
+        }
+
+        public static object CombatOn()
+        {
+            Combat.Enabled=true;Dodge.Enabled=true;Manual.On=false;
+            NPC.NewNPC(Main.LocalPlayer.GetSource_Misc("Day2LiveTest"),(_sx+10)*16,(_ground-1)*16,NPCID.BlueSlime);
+            return Info();
+        }
+
+        public static object Rescues()
+        {
+            Prepare();
+            Main.npc[_goblin].active=false;
+            NPC.savedWizard=NPC.savedMech=NPC.savedGoblin=false;
+            int Spawn(int type,int dx)=>NPC.NewNPC(Main.LocalPlayer.GetSource_Misc("Day2RescueTest"),(_sx+dx)*16,(_ground-1)*16,type);
+            _boundWizard=Spawn(NPCID.BoundWizard,-3);
+            _boundMech=Spawn(NPCID.BoundMechanic,3);
+            _boundGoblin=Spawn(NPCID.BoundGoblin,-1);
+            return Info();
+        }
+
+        public static object Water()
+        {
+            Prepare();
+            for(int x=_sx+12;x<=_sx+16;x++)for(int y=_ground-1;y<=_ground+3;y++)
+            {var t=Main.tile[x,y];t.ClearEverything();t.LiquidType=LiquidID.Water;t.LiquidAmount=255;}
+            int id=Nav.Game.NavRunner.ReserveId();
+            Nav.Game.NavRunner.Go(id,new Nav.Core.StandAt(new Nav.Core.TilePos(_sx+8,_ground-1)),noDig:true);
+            return new{ok=true,id,goal_x=_sx+8,goal_y=_ground-1};
+        }
+
+        public static object Bomb()
+        {
+            Prepare();
+            for(int x=_sx+10;x<=_sx+11;x++)for(int y=_ground-8;y<_ground;y++)
+            {var t=Main.tile[x,y];t.HasTile=true;t.TileType=TileID.Ebonstone;}
+            for(int dx=0;dx<2;dx++)for(int dy=0;dy<2;dy++)
+            {var t=Main.tile[_sx+30+dx,_ground-3+dy];t.HasTile=true;t.TileType=TileID.ShadowOrbs;t.TileFrameX=(short)(dx*18);t.TileFrameY=(short)(dy*18);}
+            return new{ok=true,x=_sx+30,y=_ground-3};
+        }
+
+        public static object Info()
+        {
+            var p=Main.LocalPlayer;
+            return new {ok=true,x=_sx,y=_ground,merchant=_merchant,nurse=_nurse,goblin=_goblin,old_man=_oldMan,far=_far,
+                life=p.statLife, money=Shop.Money(p), workbench_count=p.CountItem(ItemID.WorkBench), piggy=p.CountItem(ItemID.PiggyBank),
+                slot35=p.inventory[35].IsAir?0:p.inventory[35].stack,workbench=Main.tile[_sx+3,_ground-1].HasTile?Main.tile[_sx+3,_ground-1].TileType:-1,
+                prefix=p.inventory[0].prefix,pick55_blocked=_pick55,pick65_works=_pick65,
+                col=(int)(p.position.X/16),row=Nav.Game.NavSnapshot.FeetRowOf(p),near_water=Nav.Game.NavSnapshot.WaterNearBody(p),
+                bombs=p.CountItem(ItemID.StickyBomb),
+                bound_wizard=_boundWizard,bound_mechanic=_boundMech,bound_goblin=_boundGoblin,
+                wizard_type=_boundWizard<0?-1:Main.npc[_boundWizard].type,mechanic_type=_boundMech<0?-1:Main.npc[_boundMech].type,goblin_type=_boundGoblin<0?-1:Main.npc[_boundGoblin].type,
+                saved_wizard=NPC.savedWizard,saved_mechanic=NPC.savedMech,saved_goblin=NPC.savedGoblin,
+                npc_talk=p.talkNPC,selected=p.selectedItem,
+                slots=p.inventory.Select((item,i)=>new{slot=i,type=item.type,stack=item.stack}).Where(i=>i.stack>0).ToArray()};
+        }
+    }
+}
+#endif

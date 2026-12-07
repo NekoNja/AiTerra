@@ -1,0 +1,172 @@
+Items: {
+	WorldMirror: {
+		DisplayName: World Mirror
+		Tooltip:
+			'''
+			Gaze in the mirror to travel to another world
+			Goes to the next world in your list, or the one the agent picked
+			'''
+	}
+}
+
+Keybinds.ToggleManual.DisplayName: Toggle Manual Control
+
+Configs: {
+	Config: {
+		DisplayName: Ai terra
+
+		AiClient: {
+			Label: AI client
+			Tooltip: Enable only on the separate AI client. Takes effect immediately. Disabling stops tasks and removes multiplayer binding.
+		}
+
+		Headers: {
+			Assist: Assists
+			Debug: Debug
+			Nav: Navigation
+		}
+
+		NameTags: {
+			Label: Name tags in multiplayer
+			Tooltip: In multiplayer, show every player's name above their head, including your own. Vanilla only shows teammates' names. Not drawn in single-player.
+		}
+
+		RunInBackground: {
+			Label: Keep running in background
+			Tooltip: Single-player normally freezes the whole game when the window loses focus, and the bot cannot move. With this on, the game, the bot and the sound keep going after you alt-tab. Mouse clicks in other windows still do not reach the game.
+		}
+
+		HideCursor: {
+			Label: Hide game cursor when sharing the window
+			Tooltip: Stops drawing the in-game mouse cursor so stream or screen-share viewers do not see it. Only drawing is skipped; mouse position, clicks, item use and UI all work as usual.
+		}
+
+		HideCursorItems: {
+			Label: Also hide item icons that follow the mouse
+			Tooltip: While the cursor is hidden, also skip the item held on the cursor and the small icon shown when pointing at chests or doors. Clicking and dragging items still work. The mechanical ruler and tile grid also follow the mouse; turn them off in game if needed.
+		}
+
+		HideCursorShowSystemCursor: {
+			Label: Show system cursor while hidden
+			Tooltip: Shows the Windows cursor while the game cursor is hidden, so you can still see where you point. Untick Capture Cursor in OBS to keep it off stream. Discord window sharing includes it, so turn this off there.
+		}
+
+		AutoBankCoins: {
+			Label: Bank coins in the pet
+			Tooltip: When you carry more than 10 gold and your hands are free, open the storage pet and put the coins in. Coins in the piggy bank still pay for shops and reforging.
+		}
+
+		FreezeLavaUnderFeet: {
+			Label: Freeze lava underfoot
+			Tooltip: Turns the lava surface you are about to land on into a block, spending one from your inventory. Off by default, since it changes your world without being asked.
+		}
+
+		AlwaysGillsAndShine: {
+			Label: Always Gills and Shine
+			Tooltip: Keeps the Gills and Shine buffs refreshed every frame, so the run does not drown or walk blind.
+		}
+
+		ShowOverlay: {
+			Label: Show debug overlay
+			Tooltip: Draws the bridge line, house box and treasure markers over the world. Turn it off before recording.
+		}
+
+		ShowPlannerTrails: {
+			Label: Show planner trails
+			Tooltip: No longer has any effect (the old planner it drew was removed). Kept so existing config files still load.
+		}
+
+		AvoidDanger: {
+			Label: Avoid danger when picking a step
+			Tooltip: No longer has any effect (it only applied to the old planner, which was removed). Kept so existing config files still load.
+		}
+
+		FightBack: {
+			Label: Fight back
+			Tooltip: Swings at the nearest enemy that is close and not behind blocks. Shares the use-item control with placing and mining, so it waits rather than interrupting work in progress.
+		}
+
+		DodgeBoss: {
+			Label: Dodge Boss
+			Tooltip: ""
+		}
+
+		BossKnowledge: {
+			Label: Boss Knowledge
+			Tooltip: ""
+		}
+
+		BossPlaybook: {
+			Label: Boss playbook overrides
+			Tooltip:
+				'''
+				One entry per boss, filled in for you with the text the mod ships. Edit How It Fights to change what Jev is told, without rebuilding the mod.
+				Uncheck Enabled, or clear the text, to fight that one boss with no playbook at all. Deleting an entry just restores the built-in text on the next load.
+				'''
+		}
+
+		AimAhead: {
+			Label: Aim Ahead
+			Tooltip: ""
+		}
+
+		ShowPlannerDebugHud: {
+			Label: Show Planner Debug Hud
+			Tooltip: ""
+		}
+
+		PlannerHudCollapsed: {
+			Label: Planner Hud Collapsed
+			Tooltip: ""
+		}
+
+		PlannerHudX: {
+			Label: Planner Hud X
+			Tooltip: ""
+		}
+
+		PlannerHudY: {
+			Label: Planner Hud Y
+			Tooltip: ""
+		}
+
+		AutoClearGraves: {
+			Label: Auto Clear Graves
+			Tooltip: After respawning, clear tombstones within 60 tiles. Skipped at night or when enemies are near; stops if night falls or enemies come. Turn off to keep a graveyard.
+		}
+
+		ChilletNav: {
+			Label: Chillet Nav
+			Tooltip: ""
+		}
+
+		ChilletSurface: {
+			Label: Chillet Surface
+			Tooltip: ""
+		}
+
+		AutoLoot: {
+			Label: Auto Loot
+			Tooltip: ""
+		}
+	}
+
+	BossOverride: {
+		Tooltip: ""
+
+		Boss: {
+			Label: Boss
+			Tooltip: ""
+		}
+
+		Enabled: {
+			Label: Enabled
+			Tooltip: ""
+		}
+
+		HowItFights: {
+			Label: How It Fights
+			Tooltip: ""
+		}
+	}
+}

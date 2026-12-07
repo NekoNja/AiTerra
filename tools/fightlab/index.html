@@ -1,0 +1,506 @@
+<title>AiTerra 战斗实验室</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:控制台式,上面摘要和对比,中间统计表和整场轨迹,下面挨打列表和逐帧回看。只有深色一套 */
+:root{
+  color-scheme: dark;
+  --bg:#0b1014; --panel:#11181e; --panel2:#151e25; --line:#22303a; --line2:#2c3d49;
+  --text:#d7e1e8; --dim:#7f909c; --faint:#56656f;
+  --ok:#3fcf9f; --warn:#f0b44c; --bad:#f06a5a; --none:#6b7a85; --acc:#5ec8e6; --boss:#ffd166; --proj:#ff7ab6;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding-block:14px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.5px}
+header .sub{color:var(--dim);font-size:12px}
+header .sp{flex:1}
+button,select,label.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover,label.btn:hover{border-color:var(--acc)}
+button.pri{background:#173a44;border-color:#2b6676}
+main{padding-block:16px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:14px}
+main>*{min-width:0}
+.scroll-x{overflow-x:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.panel h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.panel h2 small{color:var(--dim);font-weight:400;font-size:12px;margin-left:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-hit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.grid2>*,.grid-hit>*{min-width:0}
+@media (max-width:1100px){.grid2,.grid-hit{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--dim);font-weight:400}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tr.click{cursor:pointer} tr.click:hover{background:var(--panel2)} tr.sel{background:#173a44}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)} .faint{color:var(--faint)}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)} .none{color:var(--none)}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line2)}
+.chip.ok{border-color:#245e4b} .chip.warn{border-color:#6b5022} .chip.bad{border-color:#6b2c25}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.card .k{color:var(--dim);font-size:12px}
+.card .v{font-family:var(--mono);font-size:20px;margin-top:2px}
+.card .v small{font-size:12px;color:var(--dim)}
+.card .d{font-size:12px;color:var(--faint)}
+#drop{border:1px dashed var(--line2);border-radius:10px;padding:26px;text-align:center;color:var(--dim)}
+#drop.over{border-color:var(--acc);color:var(--text)}
+canvas{display:block;width:100%;background:#0d1419;border:1px solid var(--line);border-radius:8px}
+.strip{height:34px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:3px 10px;font-size:13px}
+.kv div:nth-child(odd){color:var(--dim)}
+.tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tiers span{font-size:12px;padding:1px 6px;border-radius:4px;background:var(--panel2);border:1px solid var(--line)}
+.tiers span.t0{color:var(--ok);border-color:#245e4b}
+.tiers span.t1{color:var(--warn)} .tiers span.t2,.tiers span.t3{color:var(--bad)}
+.tiers span.tx{color:var(--faint);text-decoration:line-through}
+.tiers span.pick{outline:2px solid var(--acc)}
+.tiers span.raw{outline:2px dashed var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+input[type=range]{width:100%}
+.note{font-size:12px;color:var(--dim)}
+.hidden{display:none}
+</style>
+<header>
+  <div>
+    <h1>AiTerra 战斗实验室</h1>
+    <div class="sub">战斗录像回放 · 点一次挨打，回看前两秒 · 两次运行对比</div>
+  </div>
+  <div class="sp"></div>
+  <label class="btn pri">载入录像<input id="file" type="file" accept=".gz,.jsonl" multiple hidden></label>
+</header>
+<main>
+  <div id="drop">把 <span class="mono">AiTerraLogs/&lt;世界&gt;/fights/*.jsonl.gz</span> 拖到这里（可以一次拖多个），或点右上角「载入录像」。<div class="bad" id="loadErr"></div></div>
+
+  <section class="panel hidden" id="groupsPanel">
+    <h2>分组汇总<small>载入的所有录像按「boss × 开关」分组；同一组多场取总数或平均</small></h2>
+    <div id="groups" class="scroll-x"></div>
+    <div class="note" style="margin-top:6px">开关只列传奇走位那几个（eye_kite / king_kite / floor_guard / king_tele_guess），1 = 开。打死只认图鉴击杀数涨了。</div>
+  </section>
+
+  <section class="panel hidden" id="runsPanel">
+    <h2>运行<small>选 A 和 B 对比；只选 A 就只看一场</small></h2>
+    <div class="row">
+      <span>A</span><select id="selA"></select>
+      <span>B</span><select id="selB"><option value="">（不对比）</option></select>
+    </div>
+    <div id="cmp" class="scroll-x" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel hidden" id="basePanel">
+    <h2>无解的预警力<small>每帧按规划器状态分组，看之后 10 / 30 / 60 帧里挨打的比例（A）</small></h2>
+    <div id="base" class="scroll-x"></div>
+    <div class="note" style="margin-top:6px">状态：<b class="ok">有解</b> = 至少一个候选安全；<b class="warn">全部会中</b> = 有能执行的候选但都预测会挨打；<b class="bad">无可执行</b> = 一个能执行的都没有；<b class="none">未规划</b> = 这一帧规划器没开车（输入锁被拿走、重力反转、手动、让给寻路……）。</div>
+  </section>
+
+  <section class="panel hidden" id="trajPanel">
+    <h2>整场轨迹<small>相对焦点 boss（原点 = boss 中心，单位格）；红点 = 挨打</small></h2>
+    <div class="grid2">
+      <div><div class="dim" style="margin-bottom:4px" id="trajAName">A</div><canvas id="trajA" height="360"></canvas></div>
+      <div><div class="dim" style="margin-bottom:4px" id="trajBName">B</div><canvas id="trajB" height="360"></canvas></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="hitsPanel">
+    <h2>挨打列表<small>点一行回看（A）</small></h2>
+    <div style="max-height:300px;overflow:auto"><table id="hits"></table></div>
+  </section>
+
+  <section class="panel hidden" id="hitPanel">
+    <h2 id="hitTitle">回看</h2>
+    <canvas id="strip" class="strip" height="34"></canvas>
+    <div class="legend"><span><i style="background:var(--ok)"></i>有解</span><span><i style="background:var(--warn)"></i>全部会中</span><span><i style="background:var(--bad)"></i>无可执行</span><span><i style="background:var(--none)"></i>未规划</span><span><i style="background:#fff"></i>挨打</span><span><i style="background:var(--acc)"></i>换动作</span><span><i style="background:#c58cff"></i>被别的逻辑改选</span></div>
+    <div class="row" style="margin:8px 0">
+      <button id="prev">◀ 上一帧</button><button id="next">下一帧 ▶</button>
+      <button id="lastChoice">跳到最后一次有选择</button>
+      <button id="play">▶ 播放</button>
+      <label><input type="checkbox" id="bossFrame"> 以 boss 为中心</label>
+      <span class="dim mono" id="tickLabel"></span>
+    </div>
+    <input type="range" id="scrub">
+    <div class="grid-hit" style="margin-top:10px">
+      <canvas id="view" height="520"></canvas>
+      <div>
+        <div class="kv" id="info"></div>
+        <div class="tiers" id="tiers"></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>安全(T0)</span><span><i style="background:var(--warn)"></i>T1</span><span><i style="background:var(--bad)"></i>T2+</span><span>实线框 = 最终执行</span><span>虚线框 = 规划器原选</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const runs = [];
+const $ = id => document.getElementById(id);
+const STATE = { ok:'ok', allhit:'warn', nofeas:'bad', noplan:'none' };
+const STATE_CN = { ok:'有解', allhit:'全部会中', nofeas:'无可执行', noplan:'未规划' };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ── 读文件 ──
+async function readText(file){
+  if (!file.name.endsWith('.gz')) return await file.text();
+  // 游戏崩了时 gzip 没收尾:读到出错为止,前面的照用
+  const ds = file.stream().pipeThrough(new DecompressionStream('gzip'));
+  const reader = ds.getReader(); const dec = new TextDecoder(); let out = '';
+  try { for(;;){ const {done, value} = await reader.read(); if (done) break; out += dec.decode(value, {stream:true}); } }
+  catch(e){ out += '\n'; console.warn('gzip 截断', file.name, e); }
+  return out;
+}
+function parseRun(name, text){
+  const run = { name, meta:null, end:null, frames:[], hits:[] };
+  for (const line of text.split('\n')){
+    if (!line.trim()) continue;
+    let o; try { o = JSON.parse(line); } catch { continue; }
+    if (o.k === 'meta') run.meta = o;
+    else if (o.k === 'end') run.end = o;
+    else if (o.k === 'f') run.frames.push(o);
+  }
+  run.frames.sort((a,b)=>a.t-b.t);
+  run.byTick = new Map(run.frames.map((f,i)=>[f.t,i]));
+  for (const [i,f] of run.frames.entries()){
+    f.state = frameState(f);
+    if (f.hit) for (const h of f.hit) run.hits.push({...h, fi:i, t:h.t ?? f.t});
+  }
+  run.cand = run.meta?.cand ?? [];
+  run.stats = stats(run);
+  return run;
+}
+function frameState(f){
+  if (f.drv !== 'plan' || !f.pl) return 'noplan';
+  if (f.pl.feas === 0) return 'nofeas';
+  if (f.pl.safe === 0) return 'allhit';
+  return 'ok';
+}
+function focusOf(f){ return f.n?.find(n => n[1] === f.foc) ?? null; }
+
+// ── 统计 ──
+function pct(a,b){ return b>0 ? a/b : 0; }
+function quant(arr,q){ if(!arr.length) return 0; const s=[...arr].sort((a,b)=>a-b); return s[Math.min(s.length-1, Math.floor(q*s.length))]; }
+function stats(run){
+  const F = run.frames, n = F.length;
+  const secs = n/60;
+  const cnt = {ok:0,allhit:0,nofeas:0,noplan:0};
+  const us = []; let changes=0, overridden=0, refused=0;
+  const radial = [];
+  let prevPick = null;
+  for (const f of F){
+    cnt[f.state]++;
+    if (f.pl){ us.push(f.pl.us); if (prevPick!==null && f.pl.pick!==prevPick) changes++; prevPick=f.pl.pick; if (f.pl.pick!==f.pl.raw) overridden++; if ((f.pl.why||'').includes('refused')) refused++; }
+    const b = focusOf(f); if (b) radial.push(Math.hypot(f.p[0]-b[2], f.p[1]-b[3])/16);
+  }
+  const hpRaw = run.hits.reduce((s,h)=>s+(h.raw??h.dmg),0);
+  const med = quant(radial,.5);
+  const mad = quant(radial.map(r=>Math.abs(r-med)),.5);
+  // 连续"不是有解"的段
+  let streaks=0, inStreak=false;
+  for (const f of F){ const bad = f.state==='allhit'||f.state==='nofeas'; if (bad && !inStreak) streaks++; inStreak = bad; }
+  return { n, secs, hits:run.hits.length, hpRaw, hpRawPerMin: secs>0? hpRaw/(secs/60):0, hitsPerMin: secs>0? run.hits.length/(secs/60):0,
+    cnt, us95: quant(us,.95), us50: quant(us,.5), changes, overridden, refused, radMed: med, radMad: mad,
+    streaksPerMin: secs>0? streaks/(secs/60):0, streaks, result: run.end?.result ?? '（没有结尾，可能还在录或崩了）',
+    killed: run.end?.killed ?? null,
+    bossLeft: run.end?.boss_life && run.end.boss_life[1] > 0 ? Math.max(0, run.end.boss_life[0]) / run.end.boss_life[1] : null };
+}
+function baseRates(run){
+  const ticks = run.hits.map(h=>h.t).sort((a,b)=>a-b);
+  const W = [10,30,60];
+  const acc = {}; for (const s of Object.keys(STATE)) acc[s] = {n:0, hit:W.map(()=>0)};
+  let j = 0;
+  for (const f of run.frames){
+    while (j < ticks.length && ticks[j] <= f.t) j++;
+    const a = acc[f.state]; a.n++;
+    W.forEach((w,k)=>{ if (j < ticks.length && ticks[j] <= f.t + w) a.hit[k]++; });
+  }
+  return {W, acc};
+}
+
+// ── 渲染:运行和对比 ──
+function addRuns(newRuns){
+  const keepA = runs.length ? A() : null, keepB = runs.length ? B() : null;
+  for (const r of newRuns) runs.push(r);
+  runs.sort((a,b)=>a.name.localeCompare(b.name));
+  $('selA').innerHTML = runs.map((r,i)=>`<option value="${i}">${label(r)}</option>`).join('');
+  $('selB').innerHTML = '<option value="">（不对比）</option>' + runs.map((r,i)=>`<option value="${i}">${label(r)}</option>`).join('');
+  $('selA').value = String(runs.indexOf(keepA ?? newRuns[newRuns.length-1]));
+  if (keepB) $('selB').value = String(runs.indexOf(keepB));
+  for (const id of ['groupsPanel','runsPanel','basePanel','trajPanel','hitsPanel']) $(id).classList.remove('hidden');
+  $('drop').style.padding = '10px';
+  render();
+}
+function label(r){ const m=r.meta; return `${r.name.replace(/\.jsonl(\.gz)?$/,'')} · ${m?.focus?.[1]??'?'} · ${m?.player??''} · ${r.stats.hits}次`; }
+function A(){ return runs[+$('selA').value]; }
+function B(){ const v=$('selB').value; return v===''?null:runs[+v]; }
+
+function render(){
+  renderGroups(); renderCompare(); renderBase(); renderTraj(); renderHits(); $('hitPanel').classList.add('hidden');
+}
+const GROUP_FLAGS = ['eye_kite','king_kite','floor_guard','king_tele_guess','boss_adds','scythe_wall','auto_site','box_zone'];
+function groupKey(r){
+  const f = r.meta?.flags ?? {};
+  return (r.meta?.focus?.[1] ?? '?') + ' | ' + GROUP_FLAGS.map(k => k + '=' + (f[k] ?? '—')).join(' ');
+}
+function renderGroups(){
+  const g = new Map();
+  for (const r of runs){ const k = groupKey(r); if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+  const sum = (rs, f) => rs.reduce((s,r)=>s+f(r),0);
+  const rows = [...g.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([k, rs]) => {
+    const mins = sum(rs, r=>r.stats.secs)/60, frames = sum(rs, r=>r.stats.n);
+    const kills = rs.filter(r=>r.stats.killed===true).length, known = rs.filter(r=>r.stats.killed!==null).length;
+    const left = rs.filter(r=>r.stats.bossLeft!==null);
+    const killedSecs = rs.filter(r=>r.stats.killed===true).map(r=>r.stats.secs);
+    return `<tr><td>${esc(k.split(' | ')[0])}</td><td class="mono">${esc(k.split(' | ')[1])}</td><td class="num">${rs.length}</td>`
+      + `<td class="num">${known ? kills+' / '+known : '—'}</td>`
+      + `<td class="num">${killedSecs.length ? fmt(killedSecs.reduce((a,b)=>a+b,0)/killedSecs.length,0)+'s' : '—'}</td>`
+      + `<td class="num">${left.length ? fmt(100*left.reduce((s,r)=>s+r.stats.bossLeft,0)/left.length,0)+'%' : '—'}</td>`
+      + `<td class="num">${fmt(mins? sum(rs,r=>r.stats.hits)/mins : 0)}</td>`
+      + `<td class="num">${fmt(mins? sum(rs,r=>r.stats.hpRaw)/mins : 0, 0)}</td>`
+      + `<td class="num">${fmt(100*pct(sum(rs,r=>r.stats.cnt.ok), frames))}%</td>`
+      + `<td class="num">${fmt(mins? sum(rs,r=>r.stats.streaks)/mins : 0)}</td></tr>`;
+  }).join('');
+  $('groups').innerHTML = `<table><tr><th>boss</th><th>开关</th><th class="num">场数</th><th class="num">打死</th><th class="num">打死平均用时</th><th class="num">收场时 boss 剩血</th><th class="num">每分钟挨打</th><th class="num">本应掉血/分钟</th><th class="num">有解帧占比</th><th class="num">每分钟进入无解段</th></tr>${rows}</table>`;
+}
+function fmt(v,d=1){ return (typeof v==='number')? v.toFixed(d) : v; }
+function renderCompare(){
+  const a=A(), b=B();
+  const rows = [
+    ['结果', r=>r.stats.result, null],
+    ['打死', r=>r.stats.killed===null?'—':r.stats.killed?'<span class="ok">是</span>':'<span class="bad">否</span>', null],
+    ['收场时 boss 剩血', r=>r.stats.bossLeft===null?'—':fmt(100*r.stats.bossLeft,0)+'%', null],
+    ['时长(秒)', r=>fmt(r.stats.secs,0), null],
+    ['挨打次数', r=>r.stats.hits, -1],
+    ['每分钟挨打', r=>fmt(r.stats.hitsPerMin), -1],
+    ['本应掉血 / 分钟', r=>fmt(r.stats.hpRawPerMin,0), -1],
+    ['有解帧占比', r=>fmt(100*pct(r.stats.cnt.ok,r.stats.n))+'%', 1],
+    ['全部会中帧占比', r=>fmt(100*pct(r.stats.cnt.allhit,r.stats.n))+'%', -1],
+    ['无可执行帧占比', r=>fmt(100*pct(r.stats.cnt.nofeas,r.stats.n))+'%', -1],
+    ['未规划帧占比', r=>fmt(100*pct(r.stats.cnt.noplan,r.stats.n))+'%', null],
+    ['每分钟进入无解段', r=>fmt(r.stats.streaksPerMin), -1],
+    ['离 boss 中位距离(格)', r=>fmt(r.stats.radMed), null],
+    ['径向抖动(中位绝对偏差,格)', r=>fmt(r.stats.radMad,2), null],
+    ['换动作次数', r=>r.stats.changes, null],
+    ['被别的逻辑改选(帧)', r=>r.stats.overridden, null],
+    ['执行层拒绝(帧)', r=>r.stats.refused, null],
+    ['决策耗时 p50 / p95 (μs)', r=>`${r.stats.us50} / ${r.stats.us95}`, null],
+  ];
+  const head = `<tr><th></th><th class="num">A</th>${b?'<th class="num">B</th>':''}</tr>`;
+  const body = rows.map(([k,f])=>`<tr><td>${k}</td><td class="num">${f(a)}</td>${b?`<td class="num">${f(b)}</td>`:''}</tr>`).join('');
+  const meta = r => r.meta ? `<div class="note mono">${r.name}：${r.meta.wall} · 构建 ${String(r.meta.mvid).slice(0,8)} ${r.meta.ver} · 难度 ${r.meta.mode}${r.meta.ftw?' FTW':''} · 开关 ${JSON.stringify(r.meta.flags)}</div>` : '';
+  $('cmp').innerHTML = `<table>${head}${body}</table>${meta(a)}${b?meta(b):''}`;
+}
+function renderBase(){
+  const {W, acc} = baseRates(A());
+  const head = `<tr><th>状态</th><th class="num">帧数</th><th class="num">占比</th>${W.map(w=>`<th class="num">${w} 帧内挨打</th>`).join('')}</tr>`;
+  const total = A().frames.length;
+  const body = Object.keys(STATE).map(s=>{ const a=acc[s]; return `<tr><td class="${STATE[s]}">${STATE_CN[s]}</td><td class="num">${a.n}</td><td class="num">${fmt(100*pct(a.n,total))}%</td>${a.hit.map(h=>`<td class="num">${a.n?fmt(100*h/a.n)+'%':'—'}</td>`).join('')}</tr>`; }).join('');
+  $('base').innerHTML = `<table>${head}${body}</table>`;
+}
+function renderTraj(){
+  drawTraj($('trajA'), A()); $('trajAName').textContent = 'A · ' + label(A());
+  const b = B(); $('trajBName').textContent = b ? 'B · ' + label(b) : 'B（未选）';
+  drawTraj($('trajB'), b);
+}
+function fitCanvas(c){ const r=c.getBoundingClientRect(); const dpr=devicePixelRatio||1; c.width=Math.round(r.width*dpr); c.height=Math.round(c.getAttribute('height')*dpr); c.style.height=c.getAttribute('height')+'px'; const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); return {g,w:r.width,h:+c.getAttribute('height')}; }
+function drawTraj(c, run){
+  const {g,w,h} = fitCanvas(c);
+  g.clearRect(0,0,w,h);
+  if (!run) return;
+  const pts=[]; for (const f of run.frames){ const b=focusOf(f); if (b) pts.push([(f.p[0]-b[2])/16,(f.p[1]-b[3])/16,f.state]); }
+  let R = 10; for (const p of pts) R = Math.max(R, Math.abs(p[0]), Math.abs(p[1]));
+  R = Math.min(R*1.08, 120);
+  const s = Math.min(w,h)/2/R, cx=w/2, cy=h/2;
+  // 网格
+  g.strokeStyle=css('--line'); g.lineWidth=1;
+  for (let r=10;r<=R;r+=10){ g.beginPath(); g.arc(cx,cy,r*s,0,Math.PI*2); g.stroke(); }
+  g.beginPath(); g.moveTo(0,cy); g.lineTo(w,cy); g.moveTo(cx,0); g.lineTo(cx,h); g.stroke();
+  g.fillStyle=css('--faint'); g.font='11px sans-serif'; g.fillText(`环 = 每 10 格`, 8, h-8);
+  // 轨迹
+  g.lineWidth=1.2;
+  for (let i=1;i<pts.length;i++){
+    const a=pts[i-1], b=pts[i];
+    if (Math.hypot(a[0]-b[0],a[1]-b[1])>6) continue;   // boss 瞬移/换焦点:断开
+    g.strokeStyle = b[2]==='ok' ? 'rgba(94,200,230,.55)' : b[2]==='noplan' ? 'rgba(107,122,133,.5)' : 'rgba(240,106,90,.75)';
+    g.beginPath(); g.moveTo(cx+a[0]*s, cy+a[1]*s); g.lineTo(cx+b[0]*s, cy+b[1]*s); g.stroke();
+  }
+  g.fillStyle=css('--boss'); g.beginPath(); g.arc(cx,cy,5,0,Math.PI*2); g.fill();
+  for (const hh of run.hits){ const f=run.frames[hh.fi]; const b=focusOf(f); if(!b) continue; g.fillStyle='#fff'; g.strokeStyle=css('--bad'); g.lineWidth=2; g.beginPath(); g.arc(cx+(f.p[0]-b[2])/16*s, cy+(f.p[1]-b[3])/16*s, 4.5,0,Math.PI*2); g.fill(); g.stroke(); }
+}
+function renderHits(){
+  const run = A();
+  const rows = run.hits.map((h,i)=>{
+    const f = run.frames[h.fi];
+    const warn = warnTicks(run, h.fi);
+    const st = run.frames[Math.max(0,h.fi-1)].state;
+    return `<tr class="click" data-i="${i}"><td class="num">${fmt((h.t-run.frames[0].t)/60)}s</td><td class="num">${h.raw??h.dmg}</td><td>${h.kind}</td><td>${esc(h.who)}</td><td class="${STATE[st]}">${STATE_CN[st]}</td><td class="num">${warn===null?'—':warn}</td><td>${esc(f.drv)}</td></tr>`;
+  }).join('');
+  $('hits').innerHTML = `<tr><th class="num">时间</th><th class="num">本应掉血</th><th>来源</th><th>谁打的</th><th>挨打前一帧</th><th class="num">无解持续(帧)</th><th>开车</th></tr>` + rows;
+  $('hits').querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>openHit(+tr.dataset.i));
+}
+function warnTicks(run, fi){
+  // 挨打前连续"不是有解"多少帧(规划器状态);挨打前一帧就是有解 = 0
+  let k = fi-1, c = 0;
+  while (k>=0 && run.frames[k].state!=='ok' && run.frames[k].state!=='noplan'){ c++; k--; }
+  if (k>=0 && run.frames[k].state==='noplan' && c===0) return null;
+  return c;
+}
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// ── 回看一次挨打 ──
+let cur = { run:null, lo:0, hi:0, fi:0, hitFi:0, timer:null };
+function openHit(i){
+  const run = A(), h = run.hits[i];
+  cur.run = run; cur.hitFi = h.fi;
+  cur.lo = Math.max(0, h.fi-120); cur.hi = Math.min(run.frames.length-1, h.fi+20);
+  $('hitPanel').classList.remove('hidden');
+  $('hitTitle').innerHTML = `回看第 ${i+1} 次挨打 <small>${esc(h.who)} · 本应掉 ${h.raw??h.dmg} 血 · 前 2 秒 + 后 1/3 秒</small>`;
+  $('hits').querySelectorAll('tr').forEach(tr=>tr.classList.toggle('sel', tr.dataset.i==String(i)));
+  const s = $('scrub'); s.min=cur.lo; s.max=cur.hi; s.value=Math.max(cur.lo,h.fi-1);
+  seek(+s.value);
+  $('hitPanel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function seek(fi){ cur.fi = Math.max(cur.lo, Math.min(cur.hi, fi)); $('scrub').value = cur.fi; drawStrip(); drawView(); drawInfo(); }
+function drawStrip(){
+  const run=cur.run, {g,w,h}=fitCanvas($('strip'));
+  const n = cur.hi-cur.lo+1, cw = w/n;
+  for (let k=0;k<n;k++){
+    const f = run.frames[cur.lo+k];
+    g.fillStyle = css('--'+STATE[f.state]); g.fillRect(k*cw, 8, Math.max(1,cw-.5), h-16);
+    if (f.pl && f.pl.pick!==f.pl.raw){ g.fillStyle='#c58cff'; g.fillRect(k*cw, h-6, Math.max(1,cw-.5), 4); }
+    const prev = run.frames[cur.lo+k-1];
+    if (f.pl && prev?.pl && f.pl.pick!==prev.pl.pick){ g.fillStyle=css('--acc'); g.fillRect(k*cw, 2, Math.max(1,cw-.5), 4); }
+    if (f.hit){ g.fillStyle='#fff'; g.fillRect(k*cw-1, 0, Math.max(3,cw), h); }
+  }
+  g.strokeStyle='#fff'; g.lineWidth=2; const x=(cur.fi-cur.lo+.5)*cw; g.beginPath(); g.moveTo(x,0); g.lineTo(x,h); g.stroke();
+}
+const TIER_COL = t => t==='0'?css('--ok'):t==='1'?css('--warn'):t==='x'?css('--faint'):css('--bad');
+function drawView(){
+  const run=cur.run, f=run.frames[cur.fi], {g,w,h}=fitCanvas($('view'));
+  g.clearRect(0,0,w,h);
+  const boss = focusOf(f);
+  const center = $('bossFrame').checked && boss ? [boss[2],boss[3]] : [f.p[0],f.p[1]];
+  const R = 34;                          // 视野半径(格)
+  const s = Math.min(w,h)/2/R/16;        // 每像素(世界)多少屏幕像素
+  const X = x => w/2 + (x-center[0])*s, Y = y => h/2 + (y-center[1])*s;
+  // 网格(每 5 格)
+  g.strokeStyle='#16212a'; g.lineWidth=1;
+  const step=5*16, x0=Math.floor((center[0]-R*16)/step)*step, y0=Math.floor((center[1]-R*16)/step)*step;
+  for (let x=x0;x<center[0]+R*16;x+=step){ g.beginPath(); g.moveTo(X(x),0); g.lineTo(X(x),h); g.stroke(); }
+  for (let y=y0;y<center[1]+R*16;y+=step){ g.beginPath(); g.moveTo(0,Y(y)); g.lineTo(w,Y(y)); g.stroke(); }
+  // 场地框
+  const ar = run.meta?.arena;
+  if (ar){ g.strokeStyle='#3b5566'; g.setLineDash([6,4]); g.strokeRect(X(ar[0]), Y(ar[2]>0?ar[2]:center[1]-R*16), (ar[1]-ar[0])*s, (ar[3]-(ar[2]>0?ar[2]:center[1]-R*16))*s); g.setLineDash([]); }
+  // 人走过的路(前 120 帧)和之后
+  g.lineWidth=2;
+  for (let k=Math.max(cur.lo,cur.fi-120); k<=cur.hi; k++){
+    const a=run.frames[k-1], b=run.frames[k]; if(!a) continue;
+    g.strokeStyle = k<=cur.fi ? 'rgba(94,200,230,.7)' : 'rgba(94,200,230,.18)';
+    g.beginPath(); g.moveTo(X(a.p[0]),Y(a.p[1])); g.lineTo(X(b.p[0]),Y(b.p[1])); g.stroke();
+  }
+  // 敌怪
+  for (const n of f.n||[]){
+    const isFocus = n[1]===f.foc;
+    g.strokeStyle = isFocus? css('--boss') : n[11]? '#e0a94a' : '#a86d5c'; g.lineWidth = isFocus?2:1;
+    g.strokeRect(X(n[2]-n[6]/2), Y(n[3]-n[7]/2), n[6]*s, n[7]*s);
+    arrow(g, X(n[2]), Y(n[3]), n[4]*10*s, n[5]*10*s, g.strokeStyle);
+  }
+  // 弹幕(速度箭头 = 10 帧)
+  for (const p of f.pr||[]){
+    g.strokeStyle = css('--proj'); g.lineWidth=1.2;
+    g.strokeRect(X(p[3]-p[7]/2), Y(p[4]-p[8]/2), Math.max(2,p[7]*s), Math.max(2,p[8]*s));
+    arrow(g, X(p[3]), Y(p[4]), p[5]*10*s, p[6]*10*s, css('--proj'));
+  }
+  // 候选末端(30 帧后)
+  if (f.pl){
+    f.pl.end.forEach((e,i)=>{
+      if (!e) return;
+      const t = f.pl.tier[i];
+      const ex = X(f.p[0]+e[0]*16), ey = Y(f.p[1]+e[1]*16);
+      g.strokeStyle = TIER_COL(t); g.lineWidth=1; g.globalAlpha=.35;
+      g.beginPath(); g.moveTo(X(f.p[0]),Y(f.p[1])); g.lineTo(ex,ey); g.stroke(); g.globalAlpha=1;
+      g.fillStyle = TIER_COL(t); g.beginPath(); g.arc(ex,ey, i===f.pl.pick?5:3, 0, Math.PI*2); g.fill();
+    });
+    // 选中那条的路径
+    g.strokeStyle='#fff'; g.lineWidth=2.2; g.beginPath();
+    f.pl.path.forEach((q,k)=>{ const x=X(f.p[0]+q[0]*16), y=Y(f.p[1]+q[1]*16); k?g.lineTo(x,y):g.moveTo(x,y); }); g.stroke();
+  }
+  // 人
+  g.fillStyle = f.hit ? '#fff' : css('--acc');
+  g.fillRect(X(f.p[0]-10), Y(f.p[1]-21), 20*s, 42*s);
+  if (f.hit){ g.strokeStyle=css('--bad'); g.lineWidth=3; g.strokeRect(X(f.p[0]-10)-3, Y(f.p[1]-21)-3, 20*s+6, 42*s+6); }
+  g.fillStyle=css('--faint'); g.font='11px sans-serif'; g.fillText('网格 5 格 · 箭头 = 10 帧位移 · 圆点 = 各候选 30 帧后的位置', 8, h-8);
+}
+function arrow(g,x,y,dx,dy,col){ if (Math.hypot(dx,dy)<2) return; g.strokeStyle=col; g.beginPath(); g.moveTo(x,y); g.lineTo(x+dx,y+dy); g.stroke(); }
+function drawInfo(){
+  const run=cur.run, f=run.frames[cur.fi], t0=run.frames[cur.hitFi].t;
+  $('tickLabel').textContent = `帧 ${f.t}（挨打 ${f.t-t0>=0?'+':''}${f.t-t0}）`;
+  const name = i => run.cand[i] ?? ('#'+i);
+  const pl = f.pl;
+  const mv = f.p1 ? `${fmt((f.p1[0]-f.p[0])/16,2)}, ${fmt((f.p1[1]-f.p[1])/16,2)} 格` : '—';
+  const rows = [
+    ['状态', `<span class="${STATE[f.state]}">${STATE_CN[f.state]}</span>`],
+    ['谁在开车', esc(f.drv) + (f.own && f.own!=='Dodge' ? ` <span class="dim">（移动锁：${esc(f.own)}）</span>` : '')],
+    ['规则', f.rule ? `${esc(f.rule)} <span class="dim">权重 ${f.rw}</span>` : '<span class="faint">无</span>'],
+  ];
+  if (pl){
+    rows.push(['执行', `${esc(name(pl.pick))} <span class="dim">T${pl.tier[pl.pick]} · 首危 ${pl.fd[pl.pick]>30?'无':pl.fd[pl.pick]+' 帧'}</span>`]);
+    if (pl.raw!==pl.pick) rows.push(['规划器原选', `<span class="warn">${esc(name(pl.raw))}</span> <span class="dim">被 ${esc(pl.why)} 换掉</span>`]);
+    rows.push(['安全 / 可执行', `${pl.safe} / ${pl.feas}（共 ${pl.tier.length}）`]);
+    if (pl.danger) rows.push(['危险来自', esc(pl.danger)]);
+    rows.push(['执行层', `${esc(pl.exec)} <span class="dim">${esc(pl.reason)}</span>`]);
+    rows.push(['boss 相位', esc(pl.phase)]);
+    rows.push(['决策耗时', pl.us+' μs']);
+  }
+  rows.push(['最终按键', `<span class="mono">${esc(f.key)}</span> <span class="dim">（左右上下 跳钩坐骑用）</span>`]);
+  rows.push(['这一帧位移', mv]);
+  rows.push(['血 / 无敌 / 翅膀', `${f.p[4]}/${f.p[5]} · ${f.p[6]} · ${f.p[7]}`]);
+  rows.push(['钩 / 着地 / 坐骑', `${f.p[8]} · ${f.p[9]?'是':'否'} · ${f.p[10]}`]);
+  rows.push(['附近', `${(f.n||[]).length} 怪 · ${(f.pr||[]).length} 弹幕`]);
+  if (f.hit) rows.push(['挨打', f.hit.map(h=>`<span class="bad">${h.raw??h.dmg}</span> ${esc(h.who)}`).join('<br>')]);
+  $('info').innerHTML = rows.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('');
+  $('tiers').innerHTML = pl ? [...pl.tier].map((t,i)=>`<span class="t${t}${i===pl.pick?' pick':''}${i===pl.raw&&pl.raw!==pl.pick?' raw':''}" title="首危 ${pl.fd[i]} · U ${pl.u[i]} ${pl.rej?.[i]?'· '+pl.rej[i]:''}">${esc(name(i))}</span>`).join('') : '';
+}
+function lastChoice(){
+  // 挨打前最后一帧"有解且不止一个安全候选"的
+  const run=cur.run;
+  for (let k=cur.hitFi-1;k>=cur.lo;k--){ const f=run.frames[k]; if (f.state==='ok') { seek(k); return; } }
+  seek(cur.lo);
+}
+
+// ── 事件 ──
+async function loadFiles(files){
+  const list=[], bad=[];
+  for (const f of files){ try { const r = parseRun(f.name, await readText(f)); if (r.frames.length) list.push(r); else bad.push(f.name+'：里面没有帧'); } catch(e){ bad.push(f.name+'：'+e.message); } }
+  $('loadErr').textContent = bad.length ? '读不了 ' + bad.join('；') : '';
+  if (list.length) addRuns(list);
+}
+$('file').onchange = e => loadFiles([...e.target.files]);
+const drop = $('drop');
+document.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('over'); });
+document.addEventListener('dragleave', e=>{ if (e.target===document.documentElement||e.target===drop) drop.classList.remove('over'); });
+document.addEventListener('drop', e=>{ e.preventDefault(); drop.classList.remove('over'); loadFiles([...e.dataTransfer.files]); });
+$('selA').onchange = render; $('selB').onchange = () => { renderCompare(); renderTraj(); };
+$('scrub').oninput = e => seek(+e.target.value);
+$('prev').onclick = () => seek(cur.fi-1);
+$('next').onclick = () => seek(cur.fi+1);
+$('lastChoice').onclick = lastChoice;
+$('bossFrame').onchange = drawView;
+$('play').onclick = () => {
+  if (cur.timer){ clearInterval(cur.timer); cur.timer=null; $('play').textContent='▶ 播放'; return; }
+  if (cur.fi>=cur.hi) seek(cur.lo);
+  $('play').textContent='⏸ 暂停';
+  cur.timer = setInterval(()=>{ if (cur.fi>=cur.hi){ $('play').click(); return; } seek(cur.fi+1); }, 1000/30);
+};
+document.addEventListener('keydown', e=>{ if ($('hitPanel').classList.contains('hidden')) return; if (e.key==='ArrowLeft') seek(cur.fi-1); if (e.key==='ArrowRight') seek(cur.fi+1); });
+// ?load=a.jsonl.gz,b.jsonl.gz:打开就载入(本地起个静态服务器时用)
+(async () => {
+  // 没给 ?load 时试一下旁边的 sample.jsonl(发布成网页时放的示例);本地直接双击打开时取不到,不报错
+  const q = new URLSearchParams(location.search).get('load') || 'sample.jsonl';
+  const files = [];
+  for (const u of q.split(',')){ try { const r = await fetch(u); if (r.ok) files.push(new File([await r.blob()], decodeURIComponent(u.split('/').pop()))); } catch {} }
+  if (files.length) loadFiles(files);
+})();
+addEventListener('resize',()=>{ if (runs.length){ renderTraj(); if (cur.run) seek(cur.fi); } });
+</script>

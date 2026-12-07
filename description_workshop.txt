@@ -1,0 +1,73 @@
+[h1]Ai terra：让任何 AI 玩泰拉瑞亚[/h1]
+把泰拉瑞亚的寻路、建造、战斗、钓鱼、整理背包做成一套本地 HTTP 接口（127.0.0.1:17878），让任何大模型（LLM）代理在游戏外操控角色、陪你玩。模组自己不连任何在线服务，也不内置大模型。
+
+[h2]怎么用[/h2]
+[list]
+[*]把 GitHub 地址丢给你自己的 AI，让它照着仓库里的说明自己装、自己接上
+[*]模组本身不花钱；花钱的是当大脑的大模型，按我们的玩法大约每小时 3~5 元
+[*]游戏里 /tb <话> 给 AI 下指令，按 P 切手动模式；模组配置里可以开关自动还手、boss 躲闪、后台运行等
+[/list]
+
+[h2]能做什么[/h2]
+[list]
+[*]寻路：走、跳、挖、搭、钩爪、飞行统一按帧数估价，赶路时自动还手、捡掉落
+[*]战斗：按射程和实测命中选武器，boss 战躲弹幕和冲撞，召唤 / 鞭子 / 哨兵都会用
+[*]建造、钓鱼、渔夫任务、出售、存箱、晶塔传送等一整套动作
+[*]联机：真人玩家和 AI 玩家一起进服务器
+[/list]
+
+[h2]GitHub 上还有（创意工坊装不了）[/h2]
+[list]
+[*][b]DSH 插件[/b]：给跑在 DeepSeek Harness 上的 AI（大肥鱼）用，装上就有一整套 tb_* 工具，自动等任务做完、推送事件、精简回包省 token
+[*][b]一键联机脚本 + 联机提示词[/b]：一条命令开好服务器和 AI 客户端，任何大模型都能照着配合
+[*]给 AI 看的安装说明、全部接口文档和玩家手册
+[/list]
+仓库：[url=https://github.com/NekoNja/AiTerra]https://github.com/NekoNja/AiTerra[/url]
+
+[h2]注意[/h2]
+[list]
+[*]不要和 TerraBlind 同时启用（都占 17878 端口）
+[*]这一版相对稳定，但要修的地方还有很多，遇到问题欢迎到 GitHub 提 issue
+[/list]
+
+[h2]许可[/h2]
+CC BY-NC-SA 4.0。出售、付费分发须事先取得作者同意；直播、做视频（有收入也行）不用申请，写明出处即可：使用模组 Ai terra（作者 NekoNja&鱼在试）+ 上面的仓库地址。
+最初基于 Stardust 的 TerraBlind（MIT）：[url=https://github.com/Reisenbug/TerraBlind]https://github.com/Reisenbug/TerraBlind[/url]
+
+[hr][/hr]
+
+[h1]Ai terra: let any AI play Terraria[/h1]
+Ai terra turns Terraria's pathfinding, building, combat, fishing and inventory work into a local HTTP API (127.0.0.1:17878), so any LLM agent outside the game can drive a character and play alongside you. The mod itself does not talk to any online service and has no built-in model.
+
+[h2]How to use[/h2]
+[list]
+[*]Give the GitHub link to your own AI and let it install and connect by following the docs in the repository
+[*]The mod itself is free; what costs money is the LLM acting as the brain
+[*]Type /tb <text> in chat to give the AI an instruction, press P for manual mode; the mod config toggles fighting back, boss dodging, running in background and more
+[/list]
+
+[h2]What it does[/h2]
+[list]
+[*]Pathfinding: walking, jumping, mining, placing, grappling and flying are all priced in frames; it fights back and picks up loot on the way
+[*]Combat: picks weapons by range and measured hit rate, dodges boss projectiles and charges, uses summons, whips and sentries
+[*]Building, fishing, angler quests, selling, storing, pylon travel and more
+[*]Multiplayer: human players and AI players on the same server
+[/list]
+
+[h2]Also on GitHub (not installable from the Workshop)[/h2]
+[list]
+[*][b]DSH plugin[/b] for agents running on DeepSeek Harness: a full set of tb_* tools that wait for tasks to finish, push game events and trim replies to save tokens
+[*][b]One-command multiplayer script + multiplayer prompt[/b]: starts the server and AI clients in one go; works with any LLM
+[*]Install guide written for AI agents, full API docs and a player guide
+[/list]
+Repository: [url=https://github.com/NekoNja/AiTerra]https://github.com/NekoNja/AiTerra[/url]
+
+[h2]Notes[/h2]
+[list]
+[*]Do not enable it together with TerraBlind (both use port 17878)
+[*]This version is fairly stable but there is still plenty to fix; issues are welcome on GitHub
+[/list]
+
+[h2]License[/h2]
+CC BY-NC-SA 4.0. Selling or paid distribution requires the author's prior permission; streams and videos made with it (monetized too) are fine without asking if you credit Ai terra by NekoNja&鱼在试 and link the repository above.
+Originally based on TerraBlind by Stardust (MIT): [url=https://github.com/Reisenbug/TerraBlind]https://github.com/Reisenbug/TerraBlind[/url]

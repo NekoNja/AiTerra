@@ -1,0 +1,172 @@
+Items: {
+	WorldMirror: {
+		DisplayName: 世界魔镜
+		Tooltip:
+			'''
+			凝视镜子即可前往另一个世界
+			默认去世界列表里的下一个,agent 可以指定去哪个
+			'''
+	}
+}
+
+// Keybinds.ToggleManual.DisplayName: Toggle Manual Control
+
+Configs: {
+	Config: {
+		DisplayName: Ai terra 设置
+
+		AiClient: {
+			// Label: AI client
+			// Tooltip: Enable only on the separate AI client. Takes effect immediately. Disabling stops tasks and removes multiplayer binding.
+		}
+
+		Headers: {
+			// Assist: Assists
+			// Debug: Debug
+			// Nav: Navigation
+		}
+
+		NameTags: {
+			Label: 联机时头顶显示名字
+			Tooltip: 联机时每个玩家头顶显示角色名,包括自己。原版只在同队时显示别人的名字。单机不显示。
+		}
+
+		RunInBackground: {
+			Label: 切出去也继续运行
+			Tooltip: 原版单机窗口一失去焦点整个游戏就暂停,bot 也动不了。开着这个,切到别的窗口后游戏、bot、声音都照常。在别的窗口点鼠标不会进游戏。
+		}
+
+		HideCursor: {
+			Label: 共享窗口时隐藏游戏光标
+			Tooltip: 直播、Discord 共享窗口时,观众看不到游戏里画的鼠标。只是不画,鼠标位置、点击、用物品、点界面全都照常。
+		}
+
+		HideCursorItems: {
+			Label: 跟着鼠标的物品图标也隐藏
+			Tooltip: 开着上一项时,手上抓着的物品、指着箱子或门时光标旁的小图标也不画。点击和拖物品照常。机械尺、方块网格也跟着鼠标,要藏请在游戏里自己关掉。
+		}
+
+		HideCursorShowSystemCursor: {
+			Label: 隐藏时显示系统光标
+			Tooltip: 隐藏游戏光标时显示 Windows 系统光标,自己看得见指在哪。OBS 采集里取消「捕获光标」观众就看不到;Discord 共享窗口会带上系统光标,那时把这项关掉。
+		}
+
+		AutoBankCoins: {
+			Label: 钱多了存进宠物
+			Tooltip: 身上超过 10 金、手上没活、宠物在身边时，打开宠物把钱存进去。存钱罐里的钱照样能买东西、重铸。
+		}
+
+		FreezeLavaUnderFeet: {
+			// Label: Freeze lava underfoot
+			// Tooltip: Turns the lava surface you are about to land on into a block, spending one from your inventory. Off by default, since it changes your world without being asked.
+		}
+
+		AlwaysGillsAndShine: {
+			// Label: Always Gills and Shine
+			// Tooltip: Keeps the Gills and Shine buffs refreshed every frame, so the run does not drown or walk blind.
+		}
+
+		ShowOverlay: {
+			// Label: Show debug overlay
+			// Tooltip: Draws the bridge line, house box and treasure markers over the world. Turn it off before recording.
+		}
+
+		ShowPlannerTrails: {
+			// Label: Show planner trails
+			// Tooltip: No longer has any effect (the old planner it drew was removed). Kept so existing config files still load.
+		}
+
+		AvoidDanger: {
+			// Label: Avoid danger when picking a step
+			// Tooltip: No longer has any effect (it only applied to the old planner, which was removed). Kept so existing config files still load.
+		}
+
+		FightBack: {
+			// Label: Fight back
+			// Tooltip: Swings at the nearest enemy that is close and not behind blocks. Shares the use-item control with placing and mining, so it waits rather than interrupting work in progress.
+		}
+
+		DodgeBoss: {
+			// Label: Dodge Boss
+			// Tooltip: ""
+		}
+
+		BossKnowledge: {
+			// Label: Boss Knowledge
+			// Tooltip: ""
+		}
+
+		BossPlaybook: {
+			// Label: Boss playbook overrides
+			/* Tooltip:
+				'''
+				One entry per boss, filled in for you with the text the mod ships. Edit How It Fights to change what Jev is told, without rebuilding the mod.
+				Uncheck Enabled, or clear the text, to fight that one boss with no playbook at all. Deleting an entry just restores the built-in text on the next load.
+				''' */
+		}
+
+		AimAhead: {
+			// Label: Aim Ahead
+			// Tooltip: ""
+		}
+
+		ShowPlannerDebugHud: {
+			// Label: Show Planner Debug Hud
+			// Tooltip: ""
+		}
+
+		PlannerHudCollapsed: {
+			// Label: Planner Hud Collapsed
+			// Tooltip: ""
+		}
+
+		PlannerHudX: {
+			// Label: Planner Hud X
+			// Tooltip: ""
+		}
+
+		PlannerHudY: {
+			// Label: Planner Hud Y
+			// Tooltip: ""
+		}
+
+		AutoClearGraves: {
+			Label: 复活后自动清墓碑
+			Tooltip: 复活 2 秒后清身边 60 格的墓碑。夜里、墓碑或人 25 格内有敌怪时不清，清到一半天黑或来怪就停。要留墓地（等阿比盖尔之花）就关掉。也能用 /clear_graves {"auto":false} 改。
+		}
+
+		ChilletNav: {
+			// Label: Chillet Nav
+			// Tooltip: ""
+		}
+
+		ChilletSurface: {
+			// Label: Chillet Surface
+			// Tooltip: ""
+		}
+
+		AutoLoot: {
+			// Label: Auto Loot
+			// Tooltip: ""
+		}
+	}
+
+	BossOverride: {
+		// Tooltip: ""
+
+		Boss: {
+			// Label: Boss
+			// Tooltip: ""
+		}
+
+		Enabled: {
+			// Label: Enabled
+			// Tooltip: ""
+		}
+
+		HowItFights: {
+			// Label: How It Fights
+			// Tooltip: ""
+		}
+	}
+}

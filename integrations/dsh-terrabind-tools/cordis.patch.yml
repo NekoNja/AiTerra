@@ -1,0 +1,20 @@
+# dsh-terrabind-tools：把本插件插进 DSH profile 的配置树。
+# name 必须和 package.json 的 "name" 一样。改完配置要完全退出 DSH 再打开。
+#
+# config 里每一项都可以不写，不写就用默认值：
+#   port: 17878          连哪个游戏（AiTerra 的 HTTP 端口）。也可以写 base: http://127.0.0.1:17878，
+#                        或设环境变量 AITERRA_PORT / AITERRA_BASE。联机时每个 AI 客户端端口不同。
+#   push: false          事件自动推送进会话（默认关，用 tb_wait 等）。也可以设 AITERRA_PUSH=1。
+#   manual: true         把插件目录的 MANUAL.md（工具手册）放进系统提示词。
+#   humanNames: ''       真人玩家角色名（正则，例如 '^(Alice|Bob)$'）。写了的话 boss 战等待只被这些人说话打断；
+#                        不写时任何人在游戏里说话都会打断。也可以设 TB_HUMAN_NAMES。
+#   repeatMax: 3         只读/等待类工具连着调几次后拒绝（0 = 不限）。
+#   mpScript: ''         一键联机脚本 start-mp.ps1 的完整路径。插件放在 AiTerra 仓库里时自动找到，不用写。
+#   mpRoot: ''           联机存档总目录，默认 文档\My Games\Terraria\AiTerra-MP。
+- insert:
+    - id: dsh-terrabind-tools
+      name: dsh-terrabind-tools
+      # 要改配置就取消下面的注释（写在 config 里的 port 比环境变量优先）：
+      # config:
+      #   port: 17879
+      #   push: true

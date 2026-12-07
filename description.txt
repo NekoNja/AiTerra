@@ -1,0 +1,29 @@
+Ai terra:把泰拉瑞亚的寻路、建造、战斗、钓鱼、整理背包做成一套本地 HTTP 接口(127.0.0.1:17878),让任何大模型(LLM)代理在游戏外操控角色、陪你玩。模组自己不连任何在线服务,也不内置大模型。
+
+- 寻路:走、跳、挖、搭、钩爪、飞行统一按帧数估价,赶路时自动还手、捡掉落
+- 战斗:按射程和实测命中选武器,boss 战躲弹幕和冲撞,召唤/鞭子/哨兵都会用
+- 建造、钓鱼、渔夫任务、出售、存箱、晶塔传送等一整套动作
+- 支持联机:真人玩家和 AI 玩家一起进服务器
+- 游戏里 /tb <话> 给 AI 下指令,按 P 切手动模式;模组配置里可以开关自动还手、boss 躲闪、后台运行等
+
+不要和 TerraBlind 同时启用(都占 17878 端口)。
+
+源码与说明:https://github.com/NekoNja/AiTerra
+许可:CC BY-NC-SA 4.0。出售、付费分发须事先取得作者同意;直播、做视频(有收入也行)不用申请,写明出处即可:使用模组 Ai terra(作者 NekoNja&鱼在试)+ 上面的仓库地址。
+最初基于 Stardust 的 TerraBlind(MIT):https://github.com/Reisenbug/TerraBlind
+
+---
+
+Ai terra turns Terraria's pathfinding, building, combat, fishing and inventory work into a local HTTP API (127.0.0.1:17878), so any LLM agent outside the game can drive a character and play alongside you. The mod itself does not talk to any online service and has no built-in model.
+
+- Pathfinding: walking, jumping, mining, placing, grappling and flying are all priced in frames; it fights back and picks up loot on the way
+- Combat: picks weapons by range and measured hit rate, dodges boss projectiles and charges, uses summons, whips and sentries
+- Building, fishing, angler quests, selling, storing, pylon travel and more
+- Multiplayer: human players and AI players on the same server
+- Type /tb <text> in chat to give the AI an instruction, press P for manual mode; the mod config toggles fighting back, boss dodging, running in background and more
+
+Do not enable it together with TerraBlind (both use port 17878).
+
+Source and docs: https://github.com/NekoNja/AiTerra
+License: CC BY-NC-SA 4.0. Selling or paid distribution requires the author's prior permission; streams and videos made with it (monetized too) are fine without asking if you credit Ai terra by NekoNja&鱼在试 and link the repository above.
+Originally based on TerraBlind by Stardust (MIT): https://github.com/Reisenbug/TerraBlind

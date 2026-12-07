@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    离线测试工程：只编译 Nav/Core 的纯逻辑，不引用 AiTerra mod 工程，也不引用 Terraria。
+    跑法见 README 或见 tests 目录说明。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>NavHarness</AssemblyName>
+    <RootNamespace>NavHarness</RootNamespace>
+    <!-- Program.cs / Tests.cs 只在测试工程里编；mod 工程扫到同一文件时内容为空 -->
+    <DefineConstants>NAV_HARNESS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 上层 Core 源码（不含 tests 子目录） -->
+    <Compile Include="../*.cs" />
+    <!-- Nav/Game 里不引用 Terraria 的部分:执行器逻辑和规划流程 -->
+    <Compile Include="../../Game/EdgeExec.cs" />
+    <Compile Include="../../Game/RoutePlanner.cs" />
+    <Compile Include="../../../Actions/BombAim.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Tests.cs" />
+    <Compile Include="DigBench.cs" />
+    <Compile Include="HookSprintBench.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="scenarios/**/*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

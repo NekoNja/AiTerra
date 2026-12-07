@@ -1,0 +1,91 @@
+#if NAV_PLANT_LIVE_TEST
+using System;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ObjectData;
+using AiTerra.Nav.Game;
+namespace AiTerra
+{
+    public sealed class NavPlantLiveBoot:ModSystem
+    {
+        bool _ready;
+        public override void OnWorldLoad()=>_ready=false;
+        public override void PostUpdateEverything(){if(!_ready&&!Main.gameMenu&&Main.LocalPlayer.active){_ready=true;NavPlantLiveFixture.Prepare(true);}}
+    }
+    public sealed class NavPlantLivePlayer:ModPlayer
+    {
+        public override void PostUpdate(){if(Player.whoAmI==Main.myPlayer)NavPlantLiveFixture.Sample();}
+    }
+    public static class NavPlantLiveFixture
+    {
+        static int _x,_ground,_flips,_reverse,_lastDirection,_treeX;
+        static float _peak;
+        public static object Prepare(bool boots)
+        {
+            if(!Main.SavePath.Contains("nav-plant",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Isolated save required");
+            Halt.All();NativeAgent.Stop();Config.I.AgentEnabled=false;Config.I.AlwaysGillsAndShine=false;
+            Combat.Enabled=false;Dodge.Enabled=false;Manual.On=true;AutoLighting.SetEnabled(false);
+            Main.autoPause=false;Main.playerInventory=false;Main.dayTime=true;Main.time=27000;Main.raining=false;Main.bloodMoon=false;
+            _x=Main.spawnTileX;_ground=Main.spawnTileY;
+            for(int x=Math.Max(1,_x-40);x<Math.Min(Main.maxTilesX-2,_x+1800);x++)for(int y=_ground-90;y<=_ground+12;y++)
+            {
+                var t=Main.tile[x,y];t.ClearEverything();
+                if(y>=_ground){t.HasTile=true;t.TileType=y==_ground?TileID.Grass:TileID.Dirt;}
+            }
+            for(int x=_x+135;x<=_x+145;x++)for(int y=_ground-45;y<=_ground-40;y++){var t=Main.tile[x,y];t.HasTile=true;t.TileType=y==_ground-45?TileID.Grass:TileID.Dirt;}
+            var p=Main.LocalPlayer;p.dead=false;p.ghost=false;p.active=true;p.respawnTimer=0;p.difficulty=0;
+            p.position=new Vector2(_x*16+6,_ground*16-p.height);p.velocity=Vector2.Zero;p.immune=true;p.immuneTime=36000;p.statLife=p.statLifeMax2;p.fallStart=_ground;
+            p.chest=-1;p.SetTalkNPC(-1);Main.SetNPCShopIndex(0);Main.mouseItem=new Item();
+            for(int i=0;i<p.inventory.Length;i++)p.inventory[i]=new Item();
+            for(int i=0;i<p.armor.Length;i++)p.armor[i]=new Item();
+            for(int i=0;i<p.buffType.Length;i++){p.buffType[i]=0;p.buffTime[i]=0;}
+            void Give(int slot,int type,int stack=1){p.inventory[slot].SetDefaults(type);p.inventory[slot].stack=stack;}
+            Give(0,ItemID.CopperAxe);Give(1,ItemID.CopperPickaxe);Give(2,ItemID.Acorn,40);Give(3,ItemID.DirtBlock,99);Give(4,ItemID.StoneBlock,99);Give(5,ItemID.WoodPlatform,99);
+            if(boots)p.armor[3].SetDefaults(ItemID.HermesBoots);
+            p.selectedItem=0;
+            foreach(var npc in Main.npc)if(npc!=null)npc.active=false;
+            foreach(var proj in Main.projectile)if(proj!=null)proj.active=false;
+            foreach(var item in Main.item)if(item!=null)item.active=false;
+            _flips=_reverse=0;_peak=0;_lastDirection=p.direction;_treeX=0;
+            return Info();
+        }
+        public static void Sample()
+        {
+            if(!NavRunner.IsActive)return;
+            var p=Main.LocalPlayer;_peak=MathF.Max(_peak,MathF.Abs(p.velocity.X));
+            if(p.direction!=_lastDirection){_flips++;_lastDirection=p.direction;}
+            if(p.velocity.X>0.2f&&p.controlLeft||p.velocity.X<-.2f&&p.controlRight)_reverse++;
+        }
+        public static object Geometry()
+        {
+            Main.tile[_x+20,_ground].TileType=TileID.Dirt;
+            var slope=Main.tile[_x+28,_ground];slope.Slope=SlopeType.SlopeDownRight;
+            var occupied=Main.tile[_x+36,_ground-1];occupied.HasTile=true;occupied.TileType=TileID.Stone;
+            Main.tile[_x+44,_ground-1].LiquidAmount=255;
+            var roof=Main.tile[_x+52,_ground-8];roof.HasTile=true;roof.TileType=TileID.Stone;
+            Main.tile[_x+60,_ground-1].WallType=WallID.Wood;
+            return Info();
+        }
+        public static object Tree()
+        {
+            _treeX=_x+28;
+            bool grown=WorldGen.GrowTree(_treeX,_ground);
+            if(!grown)grown=WorldGen.GrowTree(_treeX,_ground-1);
+            return new{ok=true,grown,x=_treeX,soil_y=_ground,trunk=Main.tile[_treeX,_ground-1].HasTile?Main.tile[_treeX,_ground-1].TileType:-1};
+        }
+        public static object Info()
+        {
+            var p=Main.LocalPlayer;var data=TileObjectData.GetTileData(TileID.Saplings,0);var profile=NavSnapshot.ProfileOf(p);
+            return new{ok=true,x=_x,soil_y=_ground,col=(int)(p.position.X/16),row=NavSnapshot.FeetRowOf(p),px=p.position.X,vx=p.velocity.X,
+                direction_flips=_flips,reverse_keys=_reverse,max_speed=_peak,max_run=profile.MaxRunSpeed,sprint=profile.SprintSpeed,
+                acorns=p.CountItem(ItemID.Acorn),blocks=p.CountItem(ItemID.DirtBlock)+p.CountItem(ItemID.StoneBlock)+p.CountItem(ItemID.WoodPlatform),wood=p.CountItem(ItemID.Wood),
+                sapling_width=data?.Width,sapling_height=data?.Height,sapling_ox=data?.Origin.X,sapling_oy=data?.Origin.Y,
+                samples=new[]{12,20,28,36,44,52,60}.Select(dx=>TreeSites.Check(_x+dx,_ground)).ToArray(),
+                grown_tree=_treeX>0&&Main.tile[_treeX,_ground-1].HasTile&&Main.tileAxe[Main.tile[_treeX,_ground-1].TileType]};
+        }
+    }
+}
+#endif

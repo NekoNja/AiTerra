@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<Import Project="..\tModLoader.targets" />
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<AssemblyName>AiTerra</AssemblyName>
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+
+	<!-- 离线测试工程的产物不进 mod:tests/obj 里生成的 AssemblyInfo 会和 mod 自己的重复定义 -->
+	<ItemGroup>
+		<Compile Remove="Nav/Core/tests/**" />
+		<Compile Remove="tests/**" />
+	</ItemGroup>
+	<PropertyGroup Condition="'$(Day2LiveTests)' == 'true'">
+		<DefineConstants>$(DefineConstants);DAY2_LIVE_TEST</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(Day2LiveTests)' == 'true'">
+		<Compile Include="tests/Day2Live/Support.cs.txt" />
+	</ItemGroup>
+	<PropertyGroup Condition="'$(NavPlantLiveTests)' == 'true'">
+		<DefineConstants>$(DefineConstants);NAV_PLANT_LIVE_TEST</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(NavPlantLiveTests)' == 'true'">
+		<Compile Include="tests/NavPlant/Support.cs.txt" />
+	</ItemGroup>
+
+	<!-- 发布版(上传创意工坊用):只由 tools\publish-build.ps1 构建。源码先拷到不含用户名的暂存目录,
+	     这里把 pdb 里的源码路径写成 AiTerra\…,并把 .tmod 打进单独的发布存档目录,不碰主 Mods -->
+	<PropertyGroup Condition="'$(AiTerraPublish)' == 'true'">
+		<PathMap>$(MSBuildProjectDirectory)\=AiTerra\</PathMap>
+		<ExtraBuildModFlags>-tmlsavedirectory "$(AiTerraSaveDir)"</ExtraBuildModFlags>
+	</PropertyGroup>
+
+</Project>

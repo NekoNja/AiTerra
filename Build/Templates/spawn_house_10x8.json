@@ -1,0 +1,653 @@
+{
+ "name": "出生点床房",
+ "size": [
+  10,
+  8
+ ],
+ "source": "从 pylon_house_23x8 左边那间切出来(主播 2026-11-06 地狱手造的合格 NPC 房),加一张床;2026-11-10 为 /spawn_house 做",
+ "usage": "一间合格房(木墙、门、火把、椅子、工作台)+ 床(左上角相对 (4,4),4×2)。盖完站床边 /set_spawn 设出生点。床放不下时检查背包里有没有床",
+ "bed": {
+  "x": 4,
+  "y": 4,
+  "w": 4,
+  "h": 2,
+  "spawn_cell": [
+   6,
+   5
+  ]
+ },
+ "rooms": [
+  {
+   "interior": [
+    1,
+    1,
+    8,
+    5
+   ],
+   "assign_cell": [
+    2,
+    3
+   ]
+  }
+ ],
+ "tiles": [
+  {
+   "x": 0,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "tile": 4,
+   "name": "Torches",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "tile": 10,
+   "name": "ClosedDoor",
+   "fx": 18,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "tile": 15,
+   "name": "Chairs",
+   "fx": 18,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "tile": 10,
+   "name": "ClosedDoor",
+   "fx": 36,
+   "fy": 18,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "tile": 15,
+   "name": "Chairs",
+   "fx": 18,
+   "fy": 18,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "tile": 18,
+   "name": "WorkBenches",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "tile": 18,
+   "name": "WorkBenches",
+   "fx": 18,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood",
+   "tile": 79,
+   "name": "Beds",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "tile": 10,
+   "name": "ClosedDoor",
+   "fx": 36,
+   "fy": 36,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "tile": 30,
+   "name": "WoodBlock",
+   "fx": -1,
+   "fy": -1,
+   "slope": 0,
+   "half": false
+  }
+ ]
+}

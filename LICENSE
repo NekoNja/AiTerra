@@ -1,0 +1,70 @@
+Ai terra (AiTerra)
+Copyright (c) 2026 NekoNja&鱼在试 (GitHub: NekoNja)
+
+本仓库的代码、数据和文档按「知识共享 署名-非商业性使用-相同方式共享 4.0 国际」
+(Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International,
+CC BY-NC-SA 4.0)许可发布,下文另有说明的部分除外。
+
+许可证正文(具有法律效力的版本):
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+  中文:https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+简明说明:https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+
+简单说:
+- 可以免费下载、使用、修改、转发。
+- 署名:转发或发布改版时注明原作者(NekoNja&鱼在试)和本仓库地址,并说明改了什么。
+- 非商业:不得用于商业目的。
+- 相同方式共享:改版也必须按 CC BY-NC-SA 4.0 发布。
+- 本作品按「原样」提供,不提供任何担保。
+
+关于「商业目的」:
+下面这些属于商业目的,事先须取得作者的书面同意(在 GitHub 上联系 NekoNja):
+- 出售本模组、改版,或把它放进任何收费的产品、服务、整合包;
+- 其它主要为了获得商业利益或金钱报酬地分发、使用本模组或其代码。
+不带任何收入的个人游玩、学习研究、非盈利的分享和交流不需要另行申请。
+
+额外许可:直播和视频
+在 CC BY-NC-SA 4.0 之外,作者另行允许:任何人都可以用本模组直播、录视频或制作其它内容,
+并从中获得收入(打赏、广告、平台分成、赞助等),不需要申请,条件是写明出处 ——
+在直播间简介、视频简介或内容里能看到的地方注明:
+  使用模组 Ai terra(作者 NekoNja&鱼在试):https://github.com/NekoNja/AiTerra
+这项额外许可只针对用模组产出的直播和视频内容,不包括出售或付费分发模组本身及其改版。
+
+---
+
+Ai terra (AiTerra)
+Copyright (c) 2026 NekoNja&鱼在试 (GitHub: NekoNja)
+
+The code, data and documentation in this repository are licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0), except where noted below.
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Commercial use requires the author's prior written permission (contact
+NekoNja on GitHub). This includes selling the mod or a modified version,
+bundling it into any paid product, service or modpack, and any other use or
+distribution of the mod or its code primarily for commercial advantage or
+monetary compensation. Personal play, study and non-profit sharing need no
+permission.
+
+Additional permission - streams and videos: in addition to CC BY-NC-SA 4.0, the
+author permits anyone to live stream, record videos or create other content
+using the mod and to earn income from that content (tips, ads, revenue share,
+sponsorship) without asking, provided the source is credited where viewers can
+see it (stream/video description or in the content):
+  Uses the mod Ai terra by NekoNja&鱼在试: https://github.com/NekoNja/AiTerra
+This permission covers content made with the mod only, not selling or paid
+distribution of the mod itself or modified versions.
+
+---
+
+Third-party parts / 第三方部分:
+- Code originally from TerraBlind by Stardust is used under the MIT License;
+  its copyright notice and license text are kept in LICENSES/TerraBlind-MIT.txt.
+  源自 TerraBlind(作者 Stardust)的代码按 MIT 许可使用,声明见 LICENSES/TerraBlind-MIT.txt。
+- Data/class_setups.json and the stage marks in Data/weapon_priority.json are
+  adapted from the Terraria Wiki (CC BY-NC-SA 3.0); see
+  LICENSES/Terraria-Wiki-CC-BY-NC-SA-3.0.txt.
+- Terraria and its assets are (c) Re-Logic. No game assets are included, except the
+  in-game screenshot inside icon_workshop.png (the Workshop preview image, not packed into the mod).
+  泰拉瑞亚及其素材版权归 Re-Logic 所有;除创意工坊预览图 icon_workshop.png 里的游戏画面外,不包含游戏素材。

@@ -1,0 +1,303 @@
+using System;
+using System.Linq;
+using System.Text.Json;
+using AiTerra;
+using Terraria;
+using Terraria.ID;
+
+static class Program
+{
+    static int checks;
+    static void Check(bool ok, string name)
+    {
+        if (!ok) throw new Exception(name);
+        checks++;
+    }
+    static string[] Rows(int x, int y, int w, int h, int step)
+    {
+        Check(MapRectRequest.TryParse(JsonSerializer.Serialize(new { x0=x, y0=y, w, h, step }),
+            out var request, out _), "valid request");
+        var result = MapRect.Capture(request);
+        Check(result.Status == 200, "capture success");
+        using var doc = JsonDocument.Parse(result.Body);
+        return doc.RootElement.GetProperty("rows").EnumerateArray().Select(v => v.GetString()).ToArray();
+    }
+    static Tile TileFor(char c) => c switch
+    {
+        '#' => new Tile { HasTile=true, TileType=1 },
+        'O' => new Tile { HasTile=true, TileType=2 },
+        '=' => new Tile { HasTile=true, TileType=3 },
+        '!' => new Tile { HasTile=true, TileType=TileID.Traps },
+        'C' => new Tile { HasTile=true, TileType=4 },
+        'V' => new Tile { HasTile=true, TileType=TileID.Heart },
+        'T' => new Tile { HasTile=true, TileType=TileID.Trees },
+        '+' => new Tile { HasTile=true, TileType=5 },
+        'w' => new Tile { WallType=1 },
+        '~' => new Tile { LiquidAmount=255, LiquidType=LiquidID.Water },
+        'L' => new Tile { LiquidAmount=255, LiquidType=LiquidID.Lava },
+        'H' => new Tile { LiquidAmount=255, LiquidType=LiquidID.Honey },
+        'S' => new Tile { LiquidAmount=255, LiquidType=LiquidID.Shimmer },
+        _ => new Tile()
+    };
+    static void Clear()
+    {
+        Terraria.Main.gameMenu=false; Terraria.Main.maxTilesX=16; Terraria.Main.maxTilesY=16;
+        Terraria.Main.tile=new Tile[16,16];
+    }
+    static void MainTest()
+    {
+        Terraria.Main.tileSolid[1]=true; Terraria.Main.tileSolid[2]=true;
+        Terraria.Main.tileSolid[3]=true; Terraria.Main.tileSolidTop[3]=true;
+        TileID.Sets.Ore[2]=true; TileID.Sets.BasicChest[4]=true;
+        Clear();
+        const string symbols = ".#wT=~O!CSLH+V";
+        for(int x=0;x<symbols.Length;x++) Terraria.Main.tile[x,0]=TileFor(symbols[x]);
+        Check(Rows(0,0,symbols.Length,1,1)[0] == symbols, "step=1 complete alphabet");
+        Check(Rows(-2,-1,4,3,1).SequenceEqual(new[]{"????","??.#","??.."}), "negative/world edge coordinates");
+        Check(Rows(int.MaxValue,0,2,1,1)[0]=="??", "positive coordinate overflow");
+        Check(Rows(int.MinValue,int.MinValue,2,1,1)[0]=="??", "negative int32 extreme");
+        Check(Rows(15,15,3,3,2).SequenceEqual(new[]{".?","??"}), "partial edge blocks prefer in-world tile");
+        Clear();
+        for(int y=0;y<8;y++) for(int x=0;x<8;x++) Terraria.Main.tile[x,y]=TileFor('#');
+        Terraria.Main.tile[7,7]=TileFor('O');
+        Check(Rows(0,0,8,8,8)[0]=="O", "ore at last cell survives stone at first cell");
+        Terraria.Main.tile[7,7]=TileFor('C');
+        Check(Rows(0,0,8,8,8)[0]=="C", "chest preserved");
+        Terraria.Main.tile[7,7]=TileFor('!');
+        Check(Rows(0,0,8,8,8)[0]=="!", "trap preserved");
+        const string priority = "!CVO#=LSH~Tw.";
+        for(int i=0;i<priority.Length;i++) for(int j=i+1;j<priority.Length;j++)
+        {
+            Clear(); Terraria.Main.tile[0,0]=TileFor(priority[j]); Terraria.Main.tile[1,1]=TileFor(priority[i]);
+            Check(Rows(0,0,2,2,2)[0] == priority[i].ToString(), $"priority {priority[i]} over {priority[j]}");
+        }
+        Clear();
+        Check(Rows(0,0,5,3,2).Select(s=>s.Length).SequenceEqual(new[]{3,3}), "ceil output dimensions");
+        Terraria.Main.tile[4,2]=TileFor('O'); Terraria.Main.tile[5,2]=TileFor('!');
+        Check(Rows(0,0,5,3,2)[1]=="..O", "partial blocks do not read past rectangle");
+        var actuated = TileFor('#'); actuated.IsActuated=true; Terraria.Main.tile[0,0]=actuated;
+        Check(Rows(0,0,1,1,1)[0]=="+", "actuated solid matches perception semantics");
+        actuated = TileFor('O'); actuated.IsActuated=true; Terraria.Main.tile[0,0]=actuated;
+        Check(Rows(0,0,1,1,1)[0]=="O", "actuated ore identity retained");
+        var liquidWall=TileFor('w'); liquidWall.LiquidAmount=100; Terraria.Main.tile[0,0]=liquidWall;
+        Check(Rows(0,0,1,1,1)[0]=="~", "water precedes background wall");
+        TileID.Sets.BasicChestFake[4]=true; Terraria.Main.tile[0,0]=TileFor('C');
+        Check(Rows(0,0,1,1,1)[0]=="!", "fake chest is trap");
+        TileID.Sets.BasicChestFake[4]=false;
+
+        Check(MapRectRequest.TryParse("{\"x0\":0,\"y0\":0}",out var defaults,out _)
+            && defaults.W==64 && defaults.H==64 && defaults.Step==1, "64x64 defaults at absolute origin");
+        string[] invalid = {"{", "null", "[]", "{}", "{\"x0\":1}",
+            "{\"x0\":0,\"y0\":0,\"step\":0}", "{\"x0\":0,\"y0\":0,\"w\":-1}",
+            "{\"x0\":0,\"y0\":0,\"h\":0}", "{\"x0\":0.5,\"y0\":0}",
+            "{\"x0\":2147483648,\"y0\":0}", "{\"x0\":0,\"y0\":0,\"step\":\"2\"}",
+            "{\"x0\":0,\"y0\":0,\"step\":null}"};
+        foreach(var json in invalid) Check(!MapRectRequest.TryParse(json,out _,out _), "invalid JSON or integer: "+json);
+        Check(!MapRectRequest.TryParse("{\"x0\":2060,\"y0\":290,\"w\":200,\"h\":150,\"step\":2}",out _,out var error), "7500 rejected");
+        using(var doc=JsonDocument.Parse(error))
+            Check(doc.RootElement.GetProperty("required_step").GetInt32()==3, "required_step=3");
+        Check(MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":200,\"h\":150,\"step\":3}",out var sized,out _)
+            && sized.OutW==67 && sized.OutH==50, "step=3 fits 3350 cells");
+        Check(MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":512,\"h\":512,\"step\":8}",out _,out _), "max coverage and max output accepted");
+        Check(MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":800,\"h\":300,\"step\":8}",out _,out _), "wide rectangle under area cap");
+        Check(!MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":8400,\"h\":2400,\"step\":1000}",out _,out error)
+            && error.Contains("coverage_too_large"), "large step cannot bypass scan budget");
+        Check(!MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":2147483647,\"h\":2147483647,\"step\":2147483647}",out _,out error)
+            && error.Contains("coverage_too_large"), "area calculation cannot overflow");
+        Check(!MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":4097,\"h\":1}",out _,out error), "skinny output limit");
+        using(var doc=JsonDocument.Parse(error))
+            Check(doc.RootElement.GetProperty("required_step").GetInt32()==2, "skinny required step");
+        Check(MapRectRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":5,\"h\":3,\"step\":2147483647}",out _,out _), "step larger than region valid");
+        Check(Rows(0,0,5,3,int.MaxValue).Length==1, "huge step does bounded work");
+        Terraria.Main.gameMenu=true;
+        Check(MapRect.Capture(new MapRectRequest(0,0,1,1,1)).Body.Contains("no_world"), "menu no_world");
+        SearchTests();
+        TombstoneTests();
+        Console.WriteLine($"PASS {checks} checks");
+    }
+
+    static void AddObject(int x, int y, ushort type, int style=0)
+    {
+        for(int dy=0;dy<2;dy++) for(int dx=0;dx<2;dx++)
+            Terraria.Main.tile[x+dx,y+dy]=new Tile{HasTile=true,TileType=type,
+                TileFrameX=(short)(style*36+dx*18),TileFrameY=(short)(dy*18)};
+    }
+    static JsonDocument Find(string payload)
+    {
+        Check(FindRequest.TryParse(payload,out var req,out _),"parse find");
+        var result=FindTreasures.Capture(req);
+        Check(result.Status==200,"capture find");
+        return JsonDocument.Parse(result.Body);
+    }
+    static void SearchTests()
+    {
+        Clear();
+        TileID.Sets.BasicChestFake[TileID.FakeContainers]=true;
+        AddObject(2,2,TileID.Containers);
+        AddObject(8,2,TileID.Containers,1);
+        AddObject(11,5,TileID.Containers,2);
+        AddObject(3,9,TileID.FakeContainers,1);
+        AddObject(9,9,TileID.Heart);
+        AddObject(13,11,TileID.Heart);
+        Terraria.Main.LocalPlayer=new Player{active=true,Center=new CenterPoint{X=128,Y=128}};
+        var before=Terraria.Main.tile.Cast<Tile>().ToArray();
+        using(var doc=Find("{}"))
+        {
+            var root=doc.RootElement;
+            Check(root.GetProperty("radius").GetInt32()==200,"default radius 200");
+            Check(root.GetProperty("center").GetProperty("x").GetInt32()==8,"default player center in tiles");
+            Check(root.GetProperty("total").GetInt32()==6,"each 2x2 object returned once");
+            var hits=root.GetProperty("results").EnumerateArray().ToArray();
+            Check(hits[0].GetProperty("x").GetInt32()==9&&hits[0].GetProperty("dist").GetDouble()==1.41,"nearest first and rounded distance");
+            Check(hits[0].GetProperty("direction").GetString()=="SE"&&hits[0].GetProperty("direction_text").GetString()=="右下方","direction codes and Chinese text");
+            Check(hits[1].GetProperty("locked").GetBoolean()&&hits[1].GetProperty("chest_type").GetString()=="gold","locked gold included and typed");
+            Check(hits[2].GetProperty("trapped").GetBoolean(),"fake chest included and marked");
+            Check(hits[^1].GetProperty("chest_type").GetString()=="wood","wood chest typed");
+            Check(!hits[0].TryGetProperty("locked",out _),"crystal omits chest-only flags");
+        }
+        using(var doc=Find("{\"radius\":5}"))
+            Check(doc.RootElement.GetProperty("total").GetInt32()==2,"Euclidean circle excludes square corner and out-of-radius anchors");
+        using(var doc=Find("{\"kind\":\"life_crystal\"}"))
+            Check(doc.RootElement.GetProperty("total").GetInt32()==2,"crystal cluster returned as list");
+        using(var doc=Find("{\"kind\":\"chest\",\"limit\":2,\"offset\":1}"))
+        {
+            Check(doc.RootElement.GetProperty("total").GetInt32()==4,"chest filter");
+            Check(doc.RootElement.GetProperty("count").GetInt32()==2&&doc.RootElement.GetProperty("has_more").GetBoolean(),"pagination retains full count");
+        }
+        using(var doc=Find("{\"limit\":1,\"offset\":2147483647}"))
+            Check(doc.RootElement.GetProperty("count").GetInt32()==0&&!doc.RootElement.GetProperty("has_more").GetBoolean(),"huge offset cannot overflow");
+        using(var doc=Find("{\"cx\":2,\"cy\":2,\"radius\":0}"))
+            Check(doc.RootElement.GetProperty("total").GetInt32()==1,"explicit center and radius zero");
+        Check(MapSearchRequest.TryParse("{\"x0\":3,\"y0\":3,\"w\":1,\"h\":1}",out var partial,out _),"partial-object rectangle");
+        using(var doc=JsonDocument.Parse(MapSearch.Capture(partial).Body))
+        {
+            var hit=doc.RootElement.GetProperty("results")[0];
+            Check(hit.GetProperty("x").GetInt32()==2&&hit.GetProperty("y").GetInt32()==2,"partial object normalized to outside anchor");
+        }
+        Check(MapSearchRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":512,\"h\":512}",out _,out _),"search is not restricted by map character budget");
+        Check(!MapSearchRequest.TryParse("{\"x0\":0,\"y0\":0,\"step\":8}",out _,out _),"search cannot undersample");
+        Check(!MapSearchRequest.TryParse("{\"x0\":0,\"y0\":0,\"w\":513,\"h\":512}",out _,out _),"search raw coverage budget");
+        Check(Rows(9,9,2,2,1).SequenceEqual(new[]{"VV","VV"}),"life crystal visible in map");
+        Check(Rows(8,8,4,4,4)[0]=="V","life crystal survives map downsampling");
+        foreach(var entry in new[]{(0,0,"here"),(-3,4,"SW"),(4,0,"E"),(4,4,"SE"),(0,4,"S"),(-4,0,"W"),(-4,-4,"NW"),(0,-4,"N"),(4,-4,"NE"),(10,1,"E")})
+        {
+            var hit=new MapSearchHit("life_crystal",8+entry.Item1,8+entry.Item2,TileID.Heart,2,2,false,null,null,"Life Crystal",null,null);
+            var directed=FindTreasures.WithDirection(hit,8,8);
+            Check(directed.Direction==entry.Item3,"eight-sector direction "+entry);
+            if(entry.Item1==-3)Check(directed.Dist==5,"Euclidean 3-4-5 distance");
+        }
+        foreach(var json in new[]{"{","null","[]","{\"radius\":-1}","{\"radius\":1.5}","{\"cx\":1}","{\"cx\":null,\"cy\":0}","{\"limit\":0}","{\"limit\":65}","{\"offset\":-1}","{\"kind\":\"gold\"}","{\"kind\":null}"})
+            Check(!FindRequest.TryParse(json,out _,out _),"invalid find "+json);
+        Check(!FindRequest.TryParse("{\"radius\":256}",out _,out var error)&&error.Contains("coverage_too_large"),"radius cap reports coverage");
+        Check(FindRequest.TryParse("{\"radius\":255}",out _,out _),"maximum radius");
+        Check(Terraria.Main.tile.Cast<Tile>().SequenceEqual(before),"search leaves all tiles unchanged");
+        Terraria.Main.LocalPlayer=null;
+        Check(FindTreasures.Capture(new FindRequest(2,"all",32,0,null,null)).Body.Contains("no_player"),"no player error");
+        using(var doc=Find("{\"cx\":2,\"cy\":2,\"radius\":0}"))
+            Check(doc.RootElement.GetProperty("total").GetInt32()==1,"explicit center works without player");
+        Check(FindTreasures.Capture(new FindRequest(2,"all",32,0,int.MaxValue,1)).Status==400,"invalid center");
+        Terraria.Main.gameMenu=true;
+        Check(FindTreasures.Capture(new FindRequest(2,"all",32,0,1,1)).Body.Contains("no_world"),"find no_world");
+    }
+    static void TombstoneTests()
+    {
+        Clear();
+        Terraria.Main.maxTilesX=64;Terraria.Main.maxTilesY=64;
+        Terraria.Main.tile=new Tile[64,64];
+        Terraria.Main.LocalPlayer=new Player{active=true,Center=new CenterPoint{X=128,Y=128}};
+        for(int style=0;style<11;style++) AddObject(2+4*style,4,TileID.Tombstones,style);
+        AddObject(50,10,TileID.Containers);
+        AddObject(54,10,TileID.Heart);
+        AddObject(58,10,19); // Ordinary furniture is not a tombstone.
+        var before=Terraria.Main.tile.Cast<Tile>().ToArray();
+        using(var doc=Find("{\"kind\":\"tombstone\"}"))
+        {
+            var root=doc.RootElement;
+            var hits=root.GetProperty("results").EnumerateArray().ToArray();
+            Check(root.GetProperty("total").GetInt32()==11,"all tombstone styles deduplicated");
+            Check(hits.Select(h=>h.GetProperty("style").GetInt32()).Distinct().Count()==11,"style preserved for ordinary and gold variants");
+            Check(hits.All(h=>h.GetProperty("tile_id").GetInt32()==TileID.Tombstones),"only tombstone tiles returned");
+            Check(hits.All(h=>h.GetProperty("name").GetString()=="墓碑"),"tombstone name does not say life crystal");
+            Check(hits.All(h=>!h.TryGetProperty("locked",out _)&&!h.TryGetProperty("chest_type",out _)),"no chest flags on tombstone");
+            Check(hits.All(h=>h.GetProperty("width").GetInt32()==2&&h.GetProperty("height").GetInt32()==2),"object dimensions preserved");
+            Check(hits.All(h=>Terraria.Main.tile[h.GetProperty("x").GetInt32(),h.GetProperty("y").GetInt32()].HasTile),"all anchors identify existing tiles for mining");
+            Check(hits.All(h=>h.TryGetProperty("dist",out _)&&h.TryGetProperty("direction",out _)),"distance and direction on tombstones");
+        }
+        using(var doc=Find("{}"))Check(doc.RootElement.GetProperty("total").GetInt32()==13,"all includes tombstones, chests and crystals");
+        using(var doc=Find("{\"kind\":\"chest\"}"))Check(doc.RootElement.GetProperty("total").GetInt32()==1,"chest filter excludes tombstones");
+        using(var doc=Find("{\"kind\":\"life_crystal\"}"))Check(doc.RootElement.GetProperty("total").GetInt32()==1,"crystal filter excludes tombstones");
+        using(var doc=Find("{\"kind\":\"tombstone\",\"limit\":4,\"offset\":4}"))
+            Check(doc.RootElement.GetProperty("count").GetInt32()==4&&doc.RootElement.GetProperty("has_more").GetBoolean(),"tombstone pagination");
+        using(var doc=Find("{\"kind\":\"tombstone\",\"cx\":2,\"cy\":4,\"radius\":0}"))
+            Check(doc.RootElement.GetProperty("count").GetInt32()==1,"radius-zero tombstone target");
+        Check(MapSearchRequest.TryParse("{\"x0\":3,\"y0\":5,\"w\":1,\"h\":1,\"kind\":\"tombstone\"}",out var rect,out _),"rectangle tombstone filter");
+        using(var doc=JsonDocument.Parse(MapSearch.Capture(rect).Body))
+        {
+            var hits=doc.RootElement.GetProperty("results");
+            Check(hits.GetArrayLength()==1&&hits[0].GetProperty("x").GetInt32()==2&&hits[0].GetProperty("y").GetInt32()==4,"partial tombstone returns one top-left anchor");
+        }
+        using(var doc=Find("{\"kind\":\"tombstone\",\"cx\":60,\"cy\":60,\"radius\":1}"))
+            Check(doc.RootElement.GetProperty("total").GetInt32()==0,"empty tombstone region");
+        Check(Terraria.Main.tile.Cast<Tile>().SequenceEqual(before),"tombstone query is read-only");
+    }
+    static void Main() => MainTest();
+}
+
+namespace Terraria
+{
+    public struct Tile
+    {
+        public bool HasTile, IsActuated;
+        public ushort TileType, WallType;
+        public short TileFrameX,TileFrameY;
+        public byte LiquidAmount;
+        public int LiquidType;
+    }
+    public struct CenterPoint { public float X,Y; }
+    public class Player { public bool active; public CenterPoint Center; }
+    public static class Chest
+    {
+        public static int[] chestItemSpawn={ID.ItemID.Chest,ID.ItemID.GoldChest,ID.ItemID.GoldChest,4};
+        public static int[] chestItemSpawn2={4};
+        public static bool IsLocked(int x,int y)=>Main.tile[x,y].TileFrameX/36==2;
+    }
+    public static class Lang
+    {
+        public static string GetItemNameValue(int id)=>id switch{ID.ItemID.Chest=>"木箱",ID.ItemID.GoldChest=>"金箱",ID.ItemID.LifeCrystal=>"生命水晶",ID.ItemID.Tombstone=>"墓碑",_=>"其他箱"};
+    }
+    public static class Main
+    {
+        public static bool gameMenu;
+        public static int maxTilesX,maxTilesY;
+        public static Tile[,] tile;
+        public static uint GameUpdateCount;
+        public static Player LocalPlayer;
+        public static bool[] tileSolid=new bool[64],tileSolidTop=new bool[64];
+    }
+}
+namespace Terraria.ID
+{
+    public static class LiquidID { public const int Water=0,Lava=1,Honey=2,Shimmer=3; }
+    public static class ItemID { public const int Chest=1,GoldChest=2,LifeCrystal=3,Tombstone=5; }
+    public static class TileID
+    {
+        public const int Trees=6,Traps=7,GeyserTrap=8,Explosives=9,LandMine=10,Detonator=11,Spikes=12,WoodenSpikes=13;
+        public const ushort Heart=14,Containers=4,FakeContainers=15,Containers2=16,FakeContainers2=17,Tombstones=18;
+        public static class Sets
+        {
+            public static bool[] Ore=new bool[64],BasicChest=new bool[64],BasicChestFake=new bool[64],Boulders=new bool[64];
+            public static int[] PressurePlate=Enumerable.Repeat(-1,64).ToArray();
+        }
+    }
+}
+namespace Terraria.ObjectData
+{
+    public class TileObjectData
+    {
+        public int Width=2,Height=2;
+        public static (int X,int Y) TopLeft(int x,int y)
+        { var tile=Terraria.Main.tile[x,y];return(x-tile.TileFrameX%36/18,y-tile.TileFrameY%36/18); }
+        public static TileObjectData GetTileData(Tile tile)=>new();
+        public static int GetTileStyle(Tile tile)=>tile.TileFrameX/36;
+    }
+}

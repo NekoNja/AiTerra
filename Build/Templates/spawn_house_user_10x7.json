@@ -1,0 +1,658 @@
+{
+ "name": "出生点床房(主播版)",
+ "size": [
+  10,
+  7
+ ],
+ "source": "主播 2026-11-10 晚在测试档 deepseek7 右边海面上手盖,世界坐标左上角 (6249,406);原版 CheckSpawn 合法,/set_spawn 得到出生点 (6254,412),魔镜回城落在床边",
+ "usage": "平台围四壁和屋顶(平台也当门),石头地板,木墙背景,火把、床、椅子、工作台。/spawn_house 默认用它;盖完站床边设出生点",
+ "bed": {
+  "x": 3,
+  "y": 4,
+  "w": 4,
+  "h": 2
+ },
+ "rooms": [
+  {
+   "interior": [
+    1,
+    1,
+    8,
+    5
+   ],
+   "assign_cell": [
+    2,
+    2
+   ]
+  }
+ ],
+ "tiles": [
+  {
+   "x": 0,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 36,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 18,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "tile": 4,
+   "name": "Torches",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 0,
+   "fy": 288,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 18,
+   "fy": 288,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 36,
+   "fy": 288,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 54,
+   "fy": 288,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "tile": 15,
+   "name": "Chairs",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "tile": 18,
+   "name": "WorkBenches",
+   "fx": 0,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "tile": 18,
+   "name": "WorkBenches",
+   "fx": 18,
+   "fy": 0,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 0,
+   "fy": 306,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 18,
+   "fy": 306,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 36,
+   "fy": 306,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "tile": 79,
+   "name": "Beds",
+   "fx": 54,
+   "fy": 306,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "tile": 15,
+   "name": "Chairs",
+   "fx": 0,
+   "fy": 18,
+   "slope": 0,
+   "half": false,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "wall": 4,
+   "wall_name": "Wood"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "tile": 19,
+   "name": "Platforms",
+   "fx": 90,
+   "fy": 0,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 162,
+   "fy": 36,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 108,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 144,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 126,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 108,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 144,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 126,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 144,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 144,
+   "fy": 72,
+   "slope": 0,
+   "half": false
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "tile": 1,
+   "name": "Stone",
+   "fx": 216,
+   "fy": 18,
+   "slope": 0,
+   "half": false
+  }
+ ],
+ "materials": {
+  "Platforms": 20,
+  "wall:Wood": 40,
+  "Torches": 1,
+  "Beds": 8,
+  "Chairs": 2,
+  "WorkBenches": 2,
+  "Stone": 10
+ }
+}

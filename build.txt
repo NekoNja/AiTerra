@@ -1,0 +1,6 @@
+displayName = Ai terra
+author = NekoNja&鱼在试
+version = 1.0.0
+includeSource = true
+sortAfter = CheatSheet, deepseek, DragonLens, EquipNearMap, ImproveGame, Port145, Port146, SilkyUIFramework
+buildIgnore = icon_workshop.png, description_workshop.txt, *.csproj, *.user, *.sh, *.md, *.ps1, *.js, *.mjs, *.py, .git*, .vs*, .claude*, .DS_Store, .env*, obj\*, bin\*, docs\*, tests\*, scripts\*, tools\*, integrations\*, Nav\Core\tests\*, *.bak*, *.claude-bak, *.prev-debug, *.orig

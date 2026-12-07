@@ -1,0 +1,2909 @@
+{
+  "source": "https://terraria.wiki.gg/zh/wiki/Guide:%E8%81%8C%E4%B8%9A%E8%AE%BE%E7%BD%AE",
+  "fetched": "2026-11-14",
+  "name_policy": "物品名用 tModLoader(1.4.4)游戏内简体中文名;中文 wiki 用的是 1.4.5 新译名,不一致的见 wiki_names。套装 name 是 wiki 的套装名(不是物品),pieces 才是物品;name 以「混搭」开头的是 wiki 推荐的跨套装组合。best 是 wiki 标「最佳」的物品。",
+  "wiki_names": {
+    "勇士头盔": "角斗士头盔",
+    "勇士胸甲": "角斗士胸甲",
+    "勇士护腿": "角斗士护腿",
+    "烈火瓶": "烈火药剂",
+    "暗黑长戟": "暗黑长枪",
+    "毒药瓶": "毒药剂",
+    "滴滴怪跛子": "滴滴怪致残者",
+    "灵液瓶": "灵液药剂",
+    "诅咒焰瓶": "诅咒焰药剂",
+    "和尚衣": "武僧衣",
+    "原版断钢剑": "真断钢剑",
+    "原版永夜刃": "真永夜刃",
+    "变态刀": "变态人的刀",
+    "花冠": "花之力",
+    "大瓶毒液": "毒液药剂",
+    "超级星星枪炮": "超级星星炮",
+    "高射速子弹": "高速子弹",
+    "一级迷你核弹": "迷你核弹一型",
+    "精灵熔炉": "精灵熔枪",
+    "三级火箭": "火箭三型",
+    "恶魔锄刀": "恶魔之镰",
+    "带电爆破炮": "充能爆破炮",
+    "奥秘花": "奥术花",
+    "阿比盖尔的花": "阿比盖尔之花",
+    "爆炸机关法杖": "爆炸陷阱法杖"
+  },
+  "not_in_1_4_4": [
+    "穿绳平衡锤",
+    "火山碎屑石",
+    "魔法悠悠球袋",
+    "火绒狐",
+    "魂笞",
+    "脉管",
+    "蛛网鞭",
+    "蘑菇法杖",
+    "星坠",
+    "藤壶法杖",
+    "花儿的粗暴展示",
+    "电鳗",
+    "支配之鞭"
+  ],
+  "groups": {
+    "平衡锤": [
+      "黑平衡锤",
+      "蓝平衡锤",
+      "绿平衡锤",
+      "紫平衡锤",
+      "红平衡锤",
+      "黄平衡锤"
+    ]
+  },
+  "item_keys": {
+    "Red的抛球": "RedsYoyo",
+    "一级迷你核弹": "MiniNukeI",
+    "七彩水晶法杖": "RainbowCrystalStaff",
+    "万花筒": "RainbowWhip",
+    "三发猎枪": "Boomstick",
+    "三尖回旋镖": "Trimarang",
+    "三级火箭": "RocketIII",
+    "丛林帽": "JungleHat",
+    "丛林衣": "JungleShirt",
+    "丛林裤": "JunglePants",
+    "乌兹冲锋枪": "Uzi",
+    "亚马逊球": "JungleYoyo",
+    "代达罗斯风暴弓": "DaedalusStormbow",
+    "侍卫大头盔": "SquireGreatHelm",
+    "侍卫护盾": "SquireShield",
+    "侍卫护胫": "SquireGreaves",
+    "侍卫板甲": "SquirePlating",
+    "侦察镜": "ReconScope",
+    "克苏鲁之眼": "TheEyeOfCthulhu",
+    "共鸣权杖": "PrincessWeapon",
+    "冰雪悠悠球": "Amarok",
+    "冰雪镰刀": "IceSickle",
+    "冷鞭": "CoolWhip",
+    "凤凰爆破枪": "PhoenixBlaster",
+    "刃杖": "Smolstar",
+    "利刃台风": "RazorbladeTyphoon",
+    "利器站": "SharpeningStation",
+    "剃刀松": "Razorpine",
+    "勇士头盔": "GladiatorHelmet",
+    "勇士护腿": "GladiatorLeggings",
+    "勇士胸甲": "GladiatorBreastplate",
+    "化石头盔": "FossilHelm",
+    "化石护胫": "FossilPants",
+    "化石板甲": "FossilShirt",
+    "北极": "NorthPole",
+    "原版断钢剑": "TrueExcalibur",
+    "原版永夜刃": "TrueNightsEdge",
+    "双足翼龙怒气": "ApprenticeStaffT3",
+    "变态刀": "PsychoKnife",
+    "召唤师徽章": "SummonerEmblem",
+    "召唤药水": "SummoningPotion",
+    "叶列茨球": "Yelets",
+    "叶绿头盔": "ChlorophyteHelmet",
+    "叶绿头饰": "ChlorophyteHeadgear",
+    "叶绿弹": "ChlorophyteBullet",
+    "叶绿护胫": "ChlorophyteGreaves",
+    "叶绿板甲": "ChlorophytePlateMail",
+    "叶绿箭": "ChlorophyteArrow",
+    "叶绿连弩": "ChlorophyteShotbow",
+    "叶绿镋": "ChlorophytePartisan",
+    "叶绿面具": "ChlorophyteMask",
+    "吉克球": "Chik",
+    "吸血鬼刀": "VampireKnives",
+    "吸血鬼青蛙法杖": "VampireFrogStaff",
+    "和尚衣": "MonkShirt",
+    "喜庆弹射器Mk2": "Celeb2",
+    "喷流球": "Cascade",
+    "四管霰弹枪": "QuadBarrelShotgun",
+    "圣箭": "HolyArrow",
+    "圣诞树剑": "ChristmasTreeSword",
+    "圣骑士锤": "PaladinsHammer",
+    "地狱之翼弓": "HellwingBow",
+    "坠落之星": "FallenStar",
+    "外星法杖": "XenoStaff",
+    "外星霰弹枪": "Xenopopper",
+    "夜光": "FairyQueenMagicItem",
+    "夜明弹": "MoonlordBullet",
+    "夜明箭": "MoonlordArrow",
+    "大力士甲虫": "HerculesBeetle",
+    "大瓶毒液": "FlaskofVenom",
+    "天候棒": "WeatherPain",
+    "天界徽章": "CelestialEmblem",
+    "天界手铐": "CelestialCuffs",
+    "天顶剑": "Zenith",
+    "天龙之怒": "MonkStaffT3",
+    "太极连枷": "DaoofPow",
+    "太空枪": "SpaceGun",
+    "太空海豚机枪": "SDMG",
+    "夺命杖": "SoulDrain",
+    "夺命枪": "TheUndertaker",
+    "奥秘花": "ArcaneFlower",
+    "女武神悠悠球": "ValkyrieYoyo",
+    "女猎人上衣": "HuntressJerkin",
+    "学徒围巾": "ApprenticeScarf",
+    "学徒裤": "ApprenticeTrousers",
+    "寒霜九头蛇法杖": "StaffoftheFrostHydra",
+    "寒霜头盔": "FrostHelmet",
+    "寒霜护腿": "FrostLeggings",
+    "寒霜法杖": "FrostStaff",
+    "寒霜胸甲": "FrostBreastplate",
+    "小丑之箭": "JestersArrow",
+    "小雪怪法杖": "FlinxStaff",
+    "小雪怪皮毛外套": "FlinxFurCoat",
+    "小鬼法杖": "ImpStaff",
+    "尖桩发射器": "StakeLauncher",
+    "岩浆石": "MagmaStone",
+    "巨兽鲨": "Megashark",
+    "巫士徽章": "SorcererEmblem",
+    "巫师帽": "WizardHat",
+    "带电爆破炮": "ChargedBlasterCannon",
+    "幻影弓": "Phantasm",
+    "幽灵兜帽": "SpectreHood",
+    "幽灵凤凰": "DD2PhoenixBow",
+    "幽灵法杖": "SpectreStaff",
+    "幽灵裤": "SpectrePants",
+    "幽灵长袍": "SpectreRobe",
+    "幽灵面具": "SpectreMask",
+    "弩车法杖": "DD2BallistraTowerT3Popper",
+    "弩车魔杖": "DD2BallistraTowerT1Popper",
+    "弹药储备药水": "AmmoReservationPotion",
+    "弹药箱": "AmmoBox",
+    "彩弹枪": "PainterPaintballGun",
+    "彩虹枪": "RainbowGun",
+    "彩虹猫之刃": "Meowmere",
+    "彩虹魔杖": "RainbowRod",
+    "微光箭": "ShimmerArrow",
+    "恶魔弓": "DemonBow",
+    "恶魔锄刀": "DemonScythe",
+    "悠悠球袋": "YoyoBag",
+    "战争桌": "WarTable",
+    "战士徽章": "WarriorEmblem",
+    "手榴弹": "Grenade",
+    "提基衣": "TikiShirt",
+    "提基裤": "TikiPants",
+    "提基面具": "TikiMask",
+    "敏捷药水": "SwiftnessPotion",
+    "施法桌": "BewitchingTable",
+    "无头骑士剑": "TheHorsemansBlade",
+    "无尽火枪袋": "EndlessMusketPouch",
+    "无尽箭袋": "EndlessQuiver",
+    "无限智慧巨著": "BookStaff",
+    "日暮": "FairyQueenRangedItem",
+    "日耀喷发剑": "SolarEruption",
+    "星云头盔": "NebulaHelmet",
+    "星云奥秘": "NebulaArcanum",
+    "星云护腿": "NebulaLeggings",
+    "星云烈焰": "NebulaBlaze",
+    "星云胸甲": "NebulaBreastplate",
+    "星光": "PiercingStarlight",
+    "星尘之龙法杖": "StardustDragonStaff",
+    "星尘头盔": "StardustHelmet",
+    "星尘护腿": "StardustLeggings",
+    "星尘板甲": "StardustBreastplate",
+    "星尘细胞法杖": "StardustCellStaff",
+    "星座": "Constellation",
+    "星怒": "Starfury",
+    "星旋头盔": "VortexHelmet",
+    "星旋护腿": "VortexLeggings",
+    "星旋机枪": "VortexBeater",
+    "星旋胸甲": "VortexBreastplate",
+    "星星吉他": "SparkleGuitar",
+    "星星炮": "StarCannon",
+    "晨星": "MaceWhip",
+    "暗影头盔": "ShadowHelmet",
+    "暗影护胫": "ShadowGreaves",
+    "暗影束法杖": "ShadowbeamStaff",
+    "暗影焰刀": "ShadowFlameKnife",
+    "暗影焰妖娃": "ShadowFlameHexDoll",
+    "暗影鳞甲": "ShadowScalemail",
+    "暗黑收割": "ScytheWhip",
+    "暗黑艺术家护腿": "ApprenticeAltPants",
+    "暗黑长戟": "DarkLance",
+    "暴雪法杖": "BlizzardStaff",
+    "暴风雨法杖": "TempestStaff",
+    "月亮传送门法杖": "MoonlordTurretStaff",
+    "月光护身符": "MoonCharm",
+    "月耀": "LunarFlareBook",
+    "机械手套": "MechanicalGlove",
+    "橙冲击枪": "ZapinatorOrange",
+    "死灵卷轴": "NecromanticScroll",
+    "死灵头盔": "NecroHelmet",
+    "死灵护胫": "NecroGreaves",
+    "死灵胸甲": "NecroBreastplate",
+    "死神镰刀": "DeathSickle",
+    "毒气瓶": "ToxicFlask",
+    "毒液法杖": "VenomStaff",
+    "毒液箭": "VenomArrow",
+    "毒药瓶": "FlaskofPoison",
+    "气喇叭": "PewMaticHorn",
+    "水晶子弹": "CrystalBullet",
+    "水晶球": "CrystalBall",
+    "水晶蛇": "CrystalSerpent",
+    "水晶镖": "CrystalDart",
+    "水矢": "WaterBolt",
+    "永夜刃": "NightsEdge",
+    "沙漠虎杖": "StormTigerStaff",
+    "泡泡枪": "BubbleGun",
+    "波涌之刃": "InfluxWaver",
+    "泰拉刃": "TerraBlade",
+    "泰拉悠悠球": "Terrarian",
+    "泰拉棱镜": "EmpressBlade",
+    "派对弹": "PartyBullet",
+    "流星头盔": "MeteorHelmet",
+    "流星弹": "MeteorShot",
+    "流星护甲": "MeteorSuit",
+    "流星护腿": "MeteorLeggings",
+    "流星法杖": "MeteorStaff",
+    "海啸": "Tsunami",
+    "海蓝权杖": "AquaScepter",
+    "海龟头盔": "TurtleHelmet",
+    "海龟护腿": "TurtleLeggings",
+    "海龟铠甲": "TurtleScaleMail",
+    "清酒": "Sake",
+    "渐变球": "Gradient",
+    "渗透忍者上衣": "MonkAltShirt",
+    "游侠徽章": "RangerEmblem",
+    "滴滴怪跛子": "DripplerFlail",
+    "潜行者箭袋": "StalkersQuiver",
+    "激光机枪": "LaserMachinegun",
+    "火之花": "FlowerofFire",
+    "火山": "FieryGreatsword",
+    "火枪": "Musket",
+    "火枪子弹": "MusketBall",
+    "火焰喷射器": "Flamethrower",
+    "灰冲击枪": "ZapinatorGray",
+    "灵液瓶": "FlaskofIchor",
+    "灵液箭": "IchorArrow",
+    "灵液镖": "IchorDart",
+    "烈火手套": "FireGauntlet",
+    "烈火瓶": "FlaskofFire",
+    "烈焰回旋镖": "Flamarang",
+    "烈焰火鞭": "Flamelash",
+    "烈焰链锤": "FlamingMace",
+    "熔岩头盔": "MoltenHelmet",
+    "熔岩护胫": "MoltenGreaves",
+    "熔岩胸甲": "MoltenBreastplate",
+    "熔火之怒": "MoltenFury",
+    "熔火箭袋": "MoltenQuiver",
+    "爆炸机关法杖": "DD2ExplosiveTrapT3Popper",
+    "爬藤怪法杖": "ClingerStaff",
+    "狂战士手套": "BerserkerGlove",
+    "狂星之怒": "StarWrath",
+    "狙击步枪": "SniperRifle",
+    "狙击镜": "SniperScope",
+    "狱火叉": "InfernoFork",
+    "狱火球": "HelFire",
+    "狱炎箭": "HellfireArrow",
+    "猛爪手套": "FeralClaws",
+    "猩红头盔": "CrimsonHelmet",
+    "猩红护胫": "CrimsonGreaves",
+    "猩红魔杖": "CrimsonRod",
+    "猩红鳞甲": "CrimsonScalemail",
+    "猪鲨链球": "Flairon",
+    "玛瑙爆破枪": "OnyxBlaster",
+    "甲虫壳": "BeetleShell",
+    "甲虫头盔": "BeetleHelmet",
+    "甲虫护腿": "BeetleLeggings",
+    "甲虫莎草纸": "PapyrusScarab",
+    "甲虫铠甲": "BeetleScaleMail",
+    "白绳": "WhiteString",
+    "皮鞭": "BlandWhip",
+    "眼球激光塔": "HoundiusShootius",
+    "矮人项链": "PygmyNecklace",
+    "破晓之光": "DayBreak",
+    "磁球": "MagnetSphere",
+    "磁花": "MagnetFlower",
+    "神圣兜帽": "HallowedHood",
+    "神圣头盔": "HallowedHelmet",
+    "神圣头饰": "HallowedHeadgear",
+    "神圣护胫": "HallowedGreaves",
+    "神圣板甲": "HallowedPlateMail",
+    "神圣面具": "HallowedMask",
+    "神灯烈焰": "SpiritFlame",
+    "神秘长袍": "GypsyRobe",
+    "禁戒裤": "AncientBattleArmorPants",
+    "禁戒长袍": "AncientBattleArmorShirt",
+    "种子弯刀": "Seedler",
+    "秘银护胫": "MythrilGreaves",
+    "稽古衣": "Gi",
+    "空中祸害": "DD2BetsyBow",
+    "箭术药水": "ArcheryPotion",
+    "精灵熔炉": "ElfMelter",
+    "精金头盔": "AdamantiteHelmet",
+    "精金头饰": "AdamantiteHeadgear",
+    "精金护腿": "AdamantiteLeggings",
+    "精金胸甲": "AdamantiteBreastplate",
+    "精金面具": "AdamantiteMask",
+    "红玉法杖": "RubyStaff",
+    "红色骑术护腿": "HuntressAltPants",
+    "红色骑术服": "HuntressAltShirt",
+    "纳米弹": "NanoBullet",
+    "终极棱镜": "LastPrism",
+    "维纳斯万能枪": "VenusMagnum",
+    "耀斑头盔": "SolarFlareHelmet",
+    "耀斑护腿": "SolarFlareLeggings",
+    "耀斑胸甲": "SolarFlareBreastplate",
+    "肌腱弓": "TendonBow",
+    "胡蜂枪": "WaspGun",
+    "脉冲弓": "PulseBow",
+    "脊柱骨鞭": "BoneWhip",
+    "腐化者之戟": "ScourgeoftheCorruptor",
+    "腐叉": "TheRottedFork",
+    "臭虎爪": "FetidBaghnakhs",
+    "致命球法杖": "DeadlySphereStaff",
+    "舌锋剑": "Bladetongue",
+    "花冠": "FlowerPow",
+    "英灵殿骑士头盔": "SquireAltHead",
+    "英灵殿骑士护胫": "SquireAltPants",
+    "英灵殿骑士胸甲": "SquireAltShirt",
+    "荆棘旋刃": "ThornChakram",
+    "荆鞭": "ThornWhip",
+    "草剑": "BladeofGrass",
+    "蘑菇矿头盔": "ShroomiteHelmet",
+    "蘑菇矿头饰": "ShroomiteHeadgear",
+    "蘑菇矿护腿": "ShroomiteLeggings",
+    "蘑菇矿胸甲": "ShroomiteBreastplate",
+    "蘑菇矿面具": "ShroomiteMask",
+    "蘑菇长矛": "MushroomSpear",
+    "蜂巢球": "HiveFive",
+    "蜂膝弓": "BeesKnees",
+    "蜘蛛女王法杖": "QueenSpiderStaff",
+    "蜘蛛护胫": "SpiderGreaves",
+    "蜘蛛法杖": "SpiderStaff",
+    "蜘蛛胸甲": "SpiderBreastplate",
+    "蜘蛛面具": "SpiderMask",
+    "蜜蜂头饰": "BeeHeadgear",
+    "蜜蜂手榴弹": "Beenade",
+    "蜜蜂护胫": "BeeGreaves",
+    "蜜蜂枪": "BeeGun",
+    "蜜蜂胸甲": "BeeBreastplate",
+    "血红法杖": "SanguineStaff",
+    "血腥屠刀": "BloodButcherer",
+    "血雨弓": "BloodRainBow",
+    "诅咒焰瓶": "FlaskofCursedFlames",
+    "诅咒箭": "CursedArrow",
+    "诅咒镖": "CursedDart",
+    "超级星星枪炮": "SuperStarCannon",
+    "远古暗影头盔": "AncientShadowHelmet",
+    "远古暗影护胫": "AncientShadowGreaves",
+    "远古暗影鳞甲": "AncientShadowScalemail",
+    "迪朗达尔": "SwordWhip",
+    "迷你鲨": "Minishark",
+    "邪恶三叉戟": "UnholyTrident",
+    "邪箭": "UnholyArrow",
+    "金头盔": "GoldHelmet",
+    "金护胫": "GoldGreaves",
+    "金链甲": "GoldChainmail",
+    "钉枪": "NailGun",
+    "钛金护腿": "TitaniumLeggings",
+    "钛金胸甲": "TitaniumBreastplate",
+    "钛金面具": "TitaniumMask",
+    "钥匙剑": "Keybrand",
+    "钨子弹": "TungstenBullet",
+    "钱币枪": "CoinGun",
+    "钻石法杖": "DiamondStaff",
+    "钻石长袍": "DiamondRobe",
+    "铁链血滴子": "ChainGuillotines",
+    "铂金头盔": "PlatinumHelmet",
+    "铂金护胫": "PlatinumGreaves",
+    "铂金链甲": "PlatinumChainmail",
+    "银子弹": "SilverBullet",
+    "链式机枪": "ChainGun",
+    "链球": "BallOHurt",
+    "闪电光环法杖": "DD2LightningAuraT3Popper",
+    "阳炎之怒": "Sunfury",
+    "阴森头盔": "SpookyHelmet",
+    "阴森护腿": "SpookyLeggings",
+    "阴森胸甲": "SpookyBreastplate",
+    "阿比盖尔的花": "AbigailsFlower",
+    "附魔剑": "EnchantedSword",
+    "雀杖": "BabyBirdStaff",
+    "雨云魔杖": "NimbusRod",
+    "雪人炮": "SnowmanCannon",
+    "霜冻箭": "FrostburnArrow",
+    "霹雳法杖": "ThunderStaff",
+    "鞭炮": "FireWhip",
+    "风暴长矛": "ThunderSpear",
+    "飞刀": "FlyingKnife",
+    "飞镖手枪": "DartPistol",
+    "飞镖步枪": "DartRifle",
+    "飞龙": "DD2SquireBetsySword",
+    "食人鱼枪": "PiranhaGun",
+    "香蕉回旋镖": "Bananarang",
+    "骨头标枪": "BoneJavelin",
+    "骨投刀": "BoneDagger",
+    "高射速子弹": "HighVelocityBullet",
+    "魔光剑": "LightsBane",
+    "魔刺": "Vilethorn",
+    "魔力再生手环": "ManaRegenerationBand",
+    "魔力再生药水": "ManaRegenerationPotion",
+    "魔力斗篷": "ManaCloak",
+    "魔力水晶": "ManaCrystal",
+    "魔力药水": "ManaPotion",
+    "魔法帽": "MagicHat",
+    "魔法竖琴": "MagicalHarp",
+    "魔法箭袋": "MagicQuiver",
+    "魔眼法杖": "OpticStaff",
+    "魔能药水": "MagicPowerPotion",
+    "鳄鱼机关枪": "Gatligator",
+    "麦芽酒": "Ale",
+    "黄蜂法杖": "HornetStaff",
+    "黄金雨": "GoldenShower",
+    "黑曜石裤": "ObsidianPants",
+    "黑曜石逃犯帽": "ObsidianHelm",
+    "黑曜石风衣": "ObsidianShirt"
+  },
+  "classes": {
+    "melee": [
+      {
+        "stage": "Boss前",
+        "gate": "start",
+        "armor": [
+          {
+            "name": "远古暗影盔甲",
+            "pieces": [
+              "远古暗影头盔",
+              "远古暗影鳞甲",
+              "远古暗影护胫"
+            ],
+            "best": true
+          },
+          {
+            "name": "铂金盔甲",
+            "pieces": [
+              "铂金头盔",
+              "铂金链甲",
+              "铂金护胫"
+            ]
+          },
+          {
+            "name": "丛林盔甲",
+            "pieces": [
+              "丛林帽",
+              "丛林衣",
+              "丛林裤"
+            ]
+          },
+          {
+            "name": "金盔甲",
+            "pieces": [
+              "金头盔",
+              "金链甲",
+              "金护胫"
+            ]
+          },
+          {
+            "name": "角斗士盔甲",
+            "pieces": [
+              "勇士头盔",
+              "勇士胸甲",
+              "勇士护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "星怒",
+          "草剑",
+          "亚马逊球",
+          "附魔剑",
+          "三尖回旋镖",
+          "荆棘旋刃",
+          "链球",
+          "烈焰链锤",
+          "风暴长矛",
+          "腐叉",
+          "魔光剑",
+          "血腥屠刀"
+        ],
+        "accessories": [
+          "穿绳平衡锤",
+          "火山碎屑石",
+          "猛爪手套",
+          "平衡锤",
+          "白绳"
+        ],
+        "buffs": [],
+        "other": [],
+        "best": [
+          "星怒",
+          "草剑",
+          "亚马逊球",
+          "链球"
+        ],
+        "note": "开局还没有职业之分,wiki 建议有什么用什么;近战以剑、链球、悠悠球为主,打过哥布林军队再补悠悠球配饰。远古暗影盔甲只在腐化世界能拿到。 仅腐化世界:链球、魔光剑;仅猩红世界:腐叉、血腥屠刀。 wiki 附注:白绳(可染色)。"
+      },
+      {
+        "stage": "骷髅王前",
+        "gate": "evil_boss",
+        "armor": [
+          {
+            "name": "熔岩盔甲",
+            "pieces": [
+              "熔岩头盔",
+              "熔岩胸甲",
+              "熔岩护胫"
+            ],
+            "best": true
+          },
+          {
+            "name": "暗影盔甲",
+            "pieces": [
+              "暗影头盔",
+              "暗影鳞甲",
+              "暗影护胫"
+            ]
+          },
+          {
+            "name": "猩红盔甲",
+            "pieces": [
+              "猩红头盔",
+              "猩红鳞甲",
+              "猩红护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "蜂巢球",
+          "烈焰回旋镖",
+          "火山",
+          "星怒",
+          "亚马逊球",
+          "荆棘旋刃"
+        ],
+        "accessories": [
+          "猛爪手套",
+          "穿绳平衡锤",
+          "火山碎屑石"
+        ],
+        "buffs": [
+          "利器站",
+          "麦芽酒",
+          "清酒",
+          "烈火瓶"
+        ],
+        "other": [],
+        "best": [
+          "蜂巢球",
+          "烈焰回旋镖",
+          "火山"
+        ],
+        "note": "wiki 阶段原文「骷髅王前」,即打完第一个 boss 之后;gate 取 evil_boss,因为熔岩盔甲要狱石(需恶魔镐/猩红镐),暗影/猩红盔甲也要打邪恶 boss,蜂巢球要打蜂王。熔岩盔甲最佳,蜂巢球、火山是主力。 仅腐化世界:暗影盔甲;仅猩红世界:猩红盔甲。"
+      },
+      {
+        "stage": "血肉墙前",
+        "gate": "skeletron",
+        "armor": [
+          {
+            "name": "熔岩盔甲",
+            "pieces": [
+              "熔岩头盔",
+              "熔岩胸甲",
+              "熔岩护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "永夜刃",
+          "暗黑长戟",
+          "蜂巢球",
+          "烈焰回旋镖",
+          "喷流球",
+          "阳炎之怒"
+        ],
+        "accessories": [
+          "猛爪手套",
+          "平衡锤",
+          "白绳",
+          "岩浆石"
+        ],
+        "buffs": [
+          "利器站",
+          "麦芽酒",
+          "清酒",
+          "毒药瓶"
+        ],
+        "other": [],
+        "best": [
+          "永夜刃",
+          "阳炎之怒"
+        ],
+        "note": "wiki 阶段原文「血肉墙前」,即打完骷髅王、能进地牢之后。永夜刃是首选,配饰加岩浆石,增益用利器站和酒类。"
+      },
+      {
+        "stage": "机械 Boss前",
+        "gate": "wof",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "精金头盔",
+              "寒霜胸甲",
+              "秘银护胫"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "钛金面具",
+              "寒霜胸甲",
+              "精金护腿"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "钛金盔甲",
+            "pieces": [
+              "钛金面具",
+              "钛金胸甲",
+              "钛金护腿"
+            ]
+          },
+          {
+            "name": "精金盔甲",
+            "pieces": [
+              "精金头盔",
+              "精金胸甲",
+              "精金护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "香蕉回旋镖",
+          "暗影焰刀",
+          "铁链血滴子",
+          "臭虎爪",
+          "渐变球",
+          "冰雪镰刀",
+          "冰雪悠悠球",
+          "狱火球",
+          "吉克球",
+          "滴滴怪跛子",
+          "飞刀",
+          "太极连枷",
+          "舌锋剑"
+        ],
+        "accessories": [
+          "战士徽章",
+          "悠悠球袋",
+          "狂战士手套",
+          "月光护身符"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "诅咒焰瓶",
+          "利器站",
+          "麦芽酒",
+          "清酒"
+        ],
+        "other": [],
+        "best": [
+          "香蕉回旋镖",
+          "暗影焰刀",
+          "铁链血滴子",
+          "臭虎爪",
+          "滴滴怪跛子",
+          "灵液瓶"
+        ],
+        "note": "wiki 阶段原文「机械 Boss前」,即打完血肉墙进困难模式后。盔甲 wiki 推荐混搭:精金/钛金头 + 寒霜胸甲 + 秘银/精金腿;标「肉装」的武器在坦克配置下最有效。 仅腐化世界:铁链血滴子、诅咒焰瓶;仅猩红世界:臭虎爪、舌锋剑、狂战士手套、灵液瓶。"
+      },
+      {
+        "stage": "世纪之花前",
+        "gate": "mech_all",
+        "armor": [
+          {
+            "name": "混搭(通用)",
+            "pieces": [
+              "神圣面具",
+              "海龟铠甲",
+              "侍卫护胫"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "神圣面具",
+              "和尚衣",
+              "侍卫护胫"
+            ],
+            "options": {
+              "body": [
+                "和尚衣",
+                "寒霜胸甲"
+              ]
+            },
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "海龟盔甲",
+            "pieces": [
+              "海龟头盔",
+              "海龟铠甲",
+              "海龟护腿"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣面具",
+              "神圣板甲",
+              "神圣护胫"
+            ]
+          },
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿面具",
+              "叶绿板甲",
+              "叶绿护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "原版断钢剑",
+          "原版永夜刃",
+          "臭虎爪",
+          "死神镰刀",
+          "叶列茨球",
+          "Red的抛球",
+          "女武神悠悠球",
+          "蘑菇长矛",
+          "叶绿镋",
+          "滴滴怪跛子"
+        ],
+        "accessories": [
+          "战士徽章",
+          "机械手套",
+          "烈火手套",
+          "魔法悠悠球袋",
+          "狂战士手套"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "诅咒焰瓶",
+          "利器站",
+          "麦芽酒",
+          "清酒"
+        ],
+        "other": [],
+        "best": [
+          "原版断钢剑",
+          "原版永夜刃",
+          "臭虎爪",
+          "滴滴怪跛子",
+          "灵液瓶"
+        ],
+        "note": "wiki 阶段原文「世纪之花前」,即打完机械 boss 之后;gate 取 mech_all(原版断钢剑要叶绿锭、原版永夜刃要三种魂)。防御走海龟盔甲,进攻用神圣面具 + 和尚衣/侍卫装备(侍卫装要撒旦军队二阶)。 仅腐化世界:诅咒焰瓶;仅猩红世界:臭虎爪、狂战士手套、灵液瓶。"
+      },
+      {
+        "stage": "石巨人前",
+        "gate": "plantera",
+        "armor": [
+          {
+            "name": "混搭(通用)",
+            "pieces": [
+              "神圣面具",
+              "侍卫板甲",
+              "侍卫护胫"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "神圣面具",
+              "和尚衣",
+              "侍卫护胫"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "海龟盔甲",
+            "pieces": [
+              "海龟头盔",
+              "海龟铠甲",
+              "海龟护腿"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣面具",
+              "神圣板甲",
+              "神圣护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "泰拉刃",
+          "吸血鬼刀",
+          "钥匙剑",
+          "变态刀",
+          "腐化者之戟",
+          "种子弯刀",
+          "克苏鲁之眼",
+          "花冠",
+          "圣骑士锤"
+        ],
+        "accessories": [
+          "战士徽章",
+          "机械手套",
+          "烈火手套",
+          "狂战士手套",
+          "魔法悠悠球袋"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "利器站",
+          "麦芽酒",
+          "清酒"
+        ],
+        "other": [],
+        "best": [
+          "泰拉刃",
+          "吸血鬼刀",
+          "战士徽章",
+          "灵液瓶",
+          "大瓶毒液"
+        ],
+        "note": "wiki 阶段原文「石巨人前」,即打完世纪之花之后。泰拉刃和吸血鬼刀最好;吸血鬼刀只在猩红世界(丛林地牢宝箱),腐化者之戟只在腐化世界。wiki 提示用泰拉刃时配拳套类配饰而不是战士徽章。 仅猩红世界:狂战士手套、灵液瓶。 wiki 附注:泰拉刃(应使用拳套而非徽章)。"
+      },
+      {
+        "stage": "拜月教邪教徒前",
+        "gate": "golem",
+        "armor": [
+          {
+            "name": "混搭(通用/防御性)",
+            "pieces": [
+              "神圣面具",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "通用/防御性"
+          },
+          {
+            "name": "甲虫盔甲",
+            "pieces": [
+              "甲虫头盔",
+              "甲虫壳",
+              "甲虫护腿"
+            ],
+            "role": "通用/防御性"
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "神圣面具",
+              "渗透忍者上衣",
+              "英灵殿骑士护胫"
+            ],
+            "role": "进攻性"
+          },
+          {
+            "name": "甲虫盔甲",
+            "pieces": [
+              "甲虫头盔",
+              "甲虫铠甲",
+              "甲虫护腿"
+            ],
+            "role": "进攻性"
+          }
+        ],
+        "weapons": [
+          "飞龙",
+          "波涌之刃",
+          "泰拉刃",
+          "种子弯刀",
+          "北极",
+          "猪鲨链球",
+          "克苏鲁之眼",
+          "星光",
+          "无头骑士剑",
+          "天龙之怒",
+          "圣诞树剑"
+        ],
+        "accessories": [
+          "战士徽章",
+          "机械手套",
+          "烈火手套",
+          "狂战士手套",
+          "魔法悠悠球袋"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "麦芽酒",
+          "清酒",
+          "利器站"
+        ],
+        "other": [],
+        "best": [
+          "飞龙",
+          "波涌之刃",
+          "泰拉刃",
+          "灵液瓶",
+          "大瓶毒液"
+        ],
+        "note": "wiki 阶段原文「拜月教邪教徒前」,即打完石巨人之后。飞龙、波涌之刃、泰拉刃为主;盔甲用神圣面具 + 英灵殿骑士/渗透忍者身 + 英灵殿骑士护胫混搭,或者甲虫盔甲(甲虫壳偏防御、甲虫铠甲偏进攻)。 仅猩红世界:狂战士手套、灵液瓶。 wiki 附注:甲虫盔甲(甲壳)、甲虫盔甲(铠甲)。"
+      },
+      {
+        "stage": "月亮领主前",
+        "gate": "cultist",
+        "armor": [
+          {
+            "name": "混搭(通用/防御性)",
+            "pieces": [
+              "神圣面具",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "通用/防御性"
+          },
+          {
+            "name": "甲虫盔甲",
+            "pieces": [
+              "甲虫头盔",
+              "甲虫壳",
+              "甲虫护腿"
+            ],
+            "role": "通用/防御性"
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "神圣面具",
+              "渗透忍者上衣",
+              "英灵殿骑士护胫"
+            ],
+            "role": "进攻性"
+          },
+          {
+            "name": "甲虫盔甲",
+            "pieces": [
+              "甲虫头盔",
+              "甲虫铠甲",
+              "甲虫护腿"
+            ],
+            "role": "进攻性"
+          }
+        ],
+        "weapons": [
+          "破晓之光",
+          "飞龙",
+          "泰拉刃",
+          "日耀喷发剑"
+        ],
+        "accessories": [
+          "战士徽章",
+          "机械手套",
+          "烈火手套",
+          "狂战士手套",
+          "魔法悠悠球袋"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "麦芽酒",
+          "清酒",
+          "利器站"
+        ],
+        "other": [],
+        "best": [],
+        "note": "wiki 阶段原文「月亮领主前」,即打完拜月教邪教徒之后。wiki 这一阶段只列武器,并写明盔甲、配饰、增益沿用「拜月教邪教徒前」,所以这三栏照抄了上一阶段(分世界限制也同上一阶段)。"
+      },
+      {
+        "stage": "游戏末期",
+        "gate": "moonlord",
+        "armor": [
+          {
+            "name": "耀斑盔甲",
+            "pieces": [
+              "耀斑头盔",
+              "耀斑胸甲",
+              "耀斑护腿"
+            ],
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士护胫",
+            "pieces": [
+              "英灵殿骑士护胫"
+            ],
+            "slot": "legs"
+          }
+        ],
+        "weapons": [
+          "天顶剑",
+          "吸血鬼刀",
+          "彩虹猫之刃",
+          "狂星之怒",
+          "泰拉悠悠球",
+          "日耀喷发剑"
+        ],
+        "accessories": [
+          "战士徽章",
+          "机械手套",
+          "烈火手套",
+          "狂战士手套",
+          "魔法悠悠球袋"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "清酒",
+          "大瓶毒液",
+          "麦芽酒",
+          "利器站"
+        ],
+        "other": [],
+        "best": [
+          "天顶剑",
+          "吸血鬼刀",
+          "灵液瓶",
+          "清酒"
+        ],
+        "note": "wiki 阶段原文「游戏末期」,打完月亮领主之后。天顶剑压倒一切,耀斑盔甲最佳;wiki 提到可把耀斑护腿换成英灵殿骑士护胫,是一种属性取舍。 仅猩红世界:灵液瓶。 wiki 附注:英灵殿骑士护胫(最佳属性)。"
+      }
+    ],
+    "ranged": [
+      {
+        "stage": "Boss前",
+        "gate": "start",
+        "armor": [
+          {
+            "name": "远古暗影盔甲",
+            "pieces": [
+              "远古暗影头盔",
+              "远古暗影鳞甲",
+              "远古暗影护胫"
+            ],
+            "best": true
+          },
+          {
+            "name": "稽古衣",
+            "pieces": [
+              "稽古衣"
+            ],
+            "slot": "body",
+            "best": true
+          },
+          {
+            "name": "化石盔甲",
+            "pieces": [
+              "化石头盔",
+              "化石板甲",
+              "化石护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "三发猎枪",
+          "血雨弓",
+          "火枪",
+          "夺命枪",
+          "迷你鲨",
+          "彩弹枪",
+          "骨头标枪",
+          "肌腱弓",
+          "恶魔弓",
+          "手榴弹",
+          "骨投刀"
+        ],
+        "accessories": [],
+        "buffs": [
+          "箭术药水"
+        ],
+        "other": [
+          "霜冻箭",
+          "银子弹",
+          "钨子弹",
+          "邪箭",
+          "火枪子弹",
+          "小丑之箭"
+        ],
+        "best": [
+          "三发猎枪",
+          "血雨弓",
+          "肌腱弓",
+          "恶魔弓",
+          "手榴弹",
+          "霜冻箭",
+          "银子弹",
+          "钨子弹",
+          "小丑之箭"
+        ],
+        "note": "开局有什么用什么;腐化世界早拿火枪、猩红世界早拿夺命枪(打碎暗影珠/猩红之心)。骨头标枪、骨投刀消耗大,wiki 建议配化石盔甲省弹药。 仅腐化世界:火枪;仅猩红世界:夺命枪。"
+      },
+      {
+        "stage": "骷髅王前",
+        "gate": "evil_boss",
+        "armor": [
+          {
+            "name": "暗影盔甲",
+            "pieces": [
+              "暗影头盔",
+              "暗影鳞甲",
+              "暗影护胫"
+            ],
+            "best": true
+          },
+          {
+            "name": "猩红盔甲",
+            "pieces": [
+              "猩红头盔",
+              "猩红鳞甲",
+              "猩红护胫"
+            ],
+            "best": true
+          },
+          {
+            "name": "稽古衣",
+            "pieces": [
+              "稽古衣"
+            ],
+            "slot": "body",
+            "best": true
+          },
+          {
+            "name": "化石盔甲",
+            "pieces": [
+              "化石头盔",
+              "化石板甲",
+              "化石护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "星星炮",
+          "蜂膝弓",
+          "熔火之怒",
+          "三发猎枪",
+          "气喇叭",
+          "蜜蜂手榴弹"
+        ],
+        "accessories": [],
+        "buffs": [
+          "箭术药水"
+        ],
+        "other": [
+          "狱炎箭",
+          "派对弹",
+          "微光箭",
+          "霜冻箭",
+          "银子弹",
+          "钨子弹",
+          "火枪子弹",
+          "小丑之箭",
+          "流星弹",
+          "邪箭"
+        ],
+        "best": [
+          "星星炮",
+          "蜂膝弓",
+          "狱炎箭",
+          "派对弹",
+          "小丑之箭",
+          "流星弹"
+        ],
+        "note": "wiki 阶段原文「骷髅王前」,即打完第一个 boss 之后;gate 取 evil_boss,暗影/猩红盔甲要打邪恶 boss,蜂膝弓要打蜂王。星星炮弹药贵,wiki 建议配化石盔甲。 仅腐化世界:暗影盔甲;仅猩红世界:猩红盔甲。 wiki 附注:蜂膝弓(木箭)。"
+      },
+      {
+        "stage": "血肉墙前",
+        "gate": "skeletron",
+        "armor": [
+          {
+            "name": "死灵盔甲",
+            "pieces": [
+              "死灵头盔",
+              "死灵胸甲",
+              "死灵护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "星星炮",
+          "凤凰爆破枪",
+          "蜂膝弓",
+          "地狱之翼弓",
+          "四管霰弹枪",
+          "蜜蜂手榴弹",
+          "熔火之怒"
+        ],
+        "accessories": [],
+        "buffs": [
+          "箭术药水",
+          "弹药储备药水"
+        ],
+        "other": [
+          "狱炎箭",
+          "派对弹",
+          "小丑之箭",
+          "流星弹",
+          "邪箭"
+        ],
+        "best": [
+          "星星炮",
+          "凤凰爆破枪",
+          "蜂膝弓",
+          "地狱之翼弓",
+          "狱炎箭",
+          "派对弹",
+          "小丑之箭",
+          "流星弹"
+        ],
+        "note": "wiki 阶段原文「血肉墙前」,即打完骷髅王之后。凤凰爆破枪、星星炮、蜂膝弓为主,地狱之翼弓清群;死灵盔甲是这阶段的远程套。 wiki 附注:蜂膝弓(木箭)、地狱之翼弓(邪箭/木箭)。"
+      },
+      {
+        "stage": "机械 Boss前",
+        "gate": "wof",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "精金面具",
+              "寒霜胸甲",
+              "秘银护胫"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "寒霜盔甲",
+            "pieces": [
+              "寒霜头盔",
+              "寒霜胸甲",
+              "寒霜护腿"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "精金盔甲",
+            "pieces": [
+              "精金面具",
+              "精金胸甲",
+              "精金护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "代达罗斯风暴弓",
+          "飞镖步枪",
+          "飞镖手枪",
+          "钱币枪",
+          "乌兹冲锋枪",
+          "鳄鱼机关枪",
+          "玛瑙爆破枪",
+          "星星炮"
+        ],
+        "accessories": [
+          "游侠徽章",
+          "魔法箭袋",
+          "潜行者箭袋",
+          "熔火箭袋"
+        ],
+        "buffs": [
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "水晶子弹",
+          "灵液箭",
+          "诅咒箭",
+          "灵液镖",
+          "诅咒镖",
+          "水晶镖",
+          "小丑之箭",
+          "邪箭"
+        ],
+        "best": [
+          "代达罗斯风暴弓",
+          "飞镖步枪",
+          "飞镖手枪",
+          "钱币枪",
+          "乌兹冲锋枪",
+          "星星炮",
+          "游侠徽章",
+          "水晶子弹",
+          "灵液箭"
+        ],
+        "note": "wiki 阶段原文「机械 Boss前」,即进困难模式后。代达罗斯风暴弓、飞镖步枪/手枪(分世界)、钱币枪、乌兹冲锋枪;混搭精金面具 + 寒霜胸甲 + 秘银护胫,防御走寒霜盔甲。钱币枪和星星炮弹药贵,wiki 建议配精金盔甲。 仅腐化世界:飞镖步枪、潜行者箭袋、诅咒箭、诅咒镖;仅猩红世界:飞镖手枪、灵液箭、灵液镖。 wiki 附注:代达罗斯风暴弓(灵液箭)、飞镖步枪(灵液镖)、飞镖手枪(灵液镖)、钱币枪(金币)、飞镖步枪(诅咒/水晶镖)、飞镖手枪(诅咒/水晶镖)、乌兹冲锋枪(无尽火枪袋)。"
+      },
+      {
+        "stage": "世纪之花前",
+        "gate": "mech_all",
+        "armor": [
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿头盔",
+              "叶绿板甲",
+              "叶绿护胫"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿面具",
+              "叶绿板甲",
+              "叶绿护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "精金面具",
+              "女猎人上衣",
+              "秘银护胫"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣头盔",
+              "神圣板甲",
+              "神圣护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "巨兽鲨",
+          "叶绿连弩",
+          "火焰喷射器",
+          "幽灵凤凰",
+          "脉冲弓",
+          "超级星星枪炮"
+        ],
+        "accessories": [
+          "游侠徽章",
+          "魔法箭袋",
+          "潜行者箭袋",
+          "熔火箭袋"
+        ],
+        "buffs": [
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "水晶子弹",
+          "圣箭",
+          "灵液箭",
+          "坠落之星",
+          "灵液镖",
+          "高射速子弹",
+          "叶绿箭",
+          "诅咒镖",
+          "水晶镖"
+        ],
+        "best": [
+          "巨兽鲨",
+          "叶绿连弩",
+          "火焰喷射器",
+          "脉冲弓",
+          "超级星星枪炮",
+          "游侠徽章",
+          "水晶子弹",
+          "圣箭",
+          "高射速子弹",
+          "叶绿箭"
+        ],
+        "note": "wiki 阶段原文「世纪之花前」,即打完机械 boss 之后;gate 取 mech_all(叶绿装备要三王都打完)。巨兽鲨配水晶子弹、叶绿连弩、脉冲弓;叶绿盔甲通用,进攻混搭精金面具 + 女猎人上衣 + 秘银护胫。 仅腐化世界:潜行者箭袋、诅咒镖;仅猩红世界:灵液箭、灵液镖。 wiki 附注:巨兽鲨(水晶子弹)、叶绿连弩(圣箭)、脉冲弓(诅咒/灵液箭)、巨兽鲨(高射速子弹)、叶绿连弩(叶绿箭)、叶绿盔甲(面具)。"
+      },
+      {
+        "stage": "石巨人前",
+        "gate": "plantera",
+        "armor": [
+          {
+            "name": "蘑菇矿盔甲",
+            "pieces": [
+              "蘑菇矿面具",
+              "蘑菇矿胸甲",
+              "蘑菇矿护腿"
+            ],
+            "options": {
+              "head": [
+                "蘑菇矿面具",
+                "蘑菇矿头饰",
+                "蘑菇矿头盔"
+              ]
+            }
+          },
+          {
+            "name": "秘银护胫",
+            "pieces": [
+              "秘银护胫"
+            ],
+            "slot": "legs"
+          },
+          {
+            "name": "精金面具",
+            "pieces": [
+              "精金面具"
+            ],
+            "slot": "head"
+          }
+        ],
+        "weapons": [
+          "钉枪",
+          "狙击步枪",
+          "叶绿连弩",
+          "食人鱼枪",
+          "维纳斯万能枪",
+          "脉冲弓"
+        ],
+        "accessories": [
+          "游侠徽章",
+          "魔法箭袋",
+          "潜行者箭袋",
+          "熔火箭袋"
+        ],
+        "buffs": [
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "水晶子弹",
+          "灵液箭",
+          "叶绿弹",
+          "毒液箭",
+          "圣箭",
+          "一级迷你核弹",
+          "叶绿箭",
+          "高射速子弹",
+          "纳米弹"
+        ],
+        "best": [
+          "钉枪",
+          "脉冲弓",
+          "游侠徽章",
+          "水晶子弹",
+          "灵液箭",
+          "一级迷你核弹",
+          "叶绿箭",
+          "高射速子弹"
+        ],
+        "note": "wiki 阶段原文「石巨人前」,即打完世纪之花之后。钉枪最佳;蘑菇矿盔甲头部按弹药选(子弹用面具、箭用头饰、火箭用头盔),wiki 另提用火箭时可换精金面具。 仅腐化世界:潜行者箭袋;仅猩红世界:灵液箭。 wiki 附注:脉冲弓(毒液箭)、维纳斯万能枪(无尽火枪袋)、精金面具(与火箭一起使用)。"
+      },
+      {
+        "stage": "拜月教邪教徒前",
+        "gate": "golem",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "精金面具",
+              "红色骑术服",
+              "红色骑术护腿"
+            ],
+            "options": {
+              "head": [
+                "精金面具",
+                "蘑菇矿头饰",
+                "蘑菇矿面具"
+              ]
+            },
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "叶绿头盔",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "蘑菇矿盔甲",
+            "pieces": [
+              "蘑菇矿面具",
+              "蘑菇矿胸甲",
+              "蘑菇矿护腿"
+            ],
+            "options": {
+              "head": [
+                "蘑菇矿面具",
+                "蘑菇矿头饰",
+                "蘑菇矿头盔"
+              ]
+            }
+          }
+        ],
+        "weapons": [
+          "空中祸害",
+          "海啸",
+          "日暮",
+          "外星霰弹枪",
+          "雪人炮",
+          "狙击步枪",
+          "食人鱼枪",
+          "链式机枪",
+          "尖桩发射器",
+          "精灵熔炉"
+        ],
+        "accessories": [
+          "侦察镜",
+          "狙击镜",
+          "游侠徽章"
+        ],
+        "buffs": [
+          "敏捷药水",
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "水晶子弹",
+          "叶绿弹",
+          "灵液箭",
+          "一级迷你核弹",
+          "纳米弹",
+          "毒液箭",
+          "三级火箭",
+          "高射速子弹",
+          "叶绿箭"
+        ],
+        "best": [
+          "空中祸害",
+          "海啸",
+          "日暮",
+          "外星霰弹枪",
+          "雪人炮",
+          "尖桩发射器",
+          "精灵熔炉",
+          "侦察镜",
+          "狙击镜",
+          "水晶子弹",
+          "叶绿弹",
+          "灵液箭",
+          "一级迷你核弹",
+          "高射速子弹",
+          "叶绿箭"
+        ],
+        "note": "wiki 阶段原文「拜月教邪教徒前」,即打完石巨人之后。空中祸害、海啸、日暮、外星霰弹枪、雪人炮为主;配饰换侦察镜/狙击镜。进攻头部按武器类型选精金面具或蘑菇矿头饰/面具,身腿用红色骑术服套(撒旦军队三阶)。 仅猩红世界:灵液箭。 wiki 附注:空中祸害(毒液箭)、外星霰弹枪(水晶子弹)、外星霰弹枪(叶绿子弹)、食人鱼枪(搭配蘑菇矿头盔)、日暮(无尽箭袋)、精灵熔炉(搭配蘑菇矿头盔)、精金面具(用于火箭武器和所有类型武器)、蘑菇矿头饰(用于箭武器)、蘑菇矿面具(用于子弹武器)。"
+      },
+      {
+        "stage": "月亮领主前",
+        "gate": "cultist",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "精金面具",
+              "红色骑术服",
+              "红色骑术护腿"
+            ],
+            "options": {
+              "head": [
+                "精金面具",
+                "蘑菇矿头饰",
+                "蘑菇矿面具"
+              ]
+            },
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "叶绿头盔",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "蘑菇矿盔甲",
+            "pieces": [
+              "蘑菇矿面具",
+              "蘑菇矿胸甲",
+              "蘑菇矿护腿"
+            ],
+            "options": {
+              "head": [
+                "蘑菇矿面具",
+                "蘑菇矿头饰",
+                "蘑菇矿头盔"
+              ]
+            }
+          }
+        ],
+        "weapons": [
+          "幻影弓",
+          "星旋机枪"
+        ],
+        "accessories": [
+          "侦察镜",
+          "狙击镜",
+          "游侠徽章"
+        ],
+        "buffs": [
+          "敏捷药水",
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "灵液箭",
+          "水晶子弹",
+          "毒液箭",
+          "叶绿弹",
+          "叶绿箭"
+        ],
+        "best": [
+          "灵液箭",
+          "水晶子弹"
+        ],
+        "note": "wiki 阶段原文「月亮领主前」,即打完拜月教邪教徒之后。wiki 只列了武器和弹药,盔甲、配饰、增益写明沿用「拜月教邪教徒前」,这三栏照抄上一阶段(分世界限制也同上一阶段)。"
+      },
+      {
+        "stage": "游戏末期",
+        "gate": "moonlord",
+        "armor": [
+          {
+            "name": "星旋盔甲",
+            "pieces": [
+              "星旋头盔",
+              "星旋胸甲",
+              "星旋护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "太空海豚机枪",
+          "幻影弓",
+          "喜庆弹射器Mk2",
+          "星旋机枪",
+          "雪人炮",
+          "日暮"
+        ],
+        "accessories": [
+          "游侠徽章",
+          "魔法箭袋",
+          "侦察镜",
+          "狙击镜"
+        ],
+        "buffs": [
+          "敏捷药水",
+          "箭术药水",
+          "弹药储备药水",
+          "弹药箱"
+        ],
+        "other": [
+          "水晶子弹",
+          "叶绿弹",
+          "夜明弹",
+          "夜明箭",
+          "一级迷你核弹",
+          "无尽火枪袋",
+          "圣箭",
+          "灵液箭",
+          "叶绿箭",
+          "毒液箭",
+          "无尽箭袋",
+          "三级火箭"
+        ],
+        "best": [
+          "太空海豚机枪",
+          "幻影弓",
+          "喜庆弹射器Mk2",
+          "水晶子弹",
+          "叶绿弹",
+          "夜明弹",
+          "夜明箭",
+          "一级迷你核弹"
+        ],
+        "note": "wiki 阶段原文「游戏末期」,打完月亮领主之后。太空海豚机枪配水晶子弹/夜明弹、幻影弓配夜明箭、喜庆弹射器Mk2;星旋盔甲。无尽箭袋/无尽火枪袋放在 other。 仅猩红世界:灵液箭。 wiki 附注:太空海豚机枪(水晶子弹)、幻影弓(夜明箭)、太空海豚机枪(夜明弹)、幻影弓(夜明箭/叶绿箭)、日暮(无尽箭袋)。"
+      }
+    ],
+    "magic": [
+      {
+        "stage": "Boss前",
+        "gate": "start",
+        "armor": [
+          {
+            "name": "丛林盔甲",
+            "pieces": [
+              "丛林帽",
+              "丛林衣",
+              "丛林裤"
+            ],
+            "role": "防御型",
+            "best": true
+          },
+          {
+            "name": "混搭(玻璃大炮)",
+            "pieces": [
+              "巫师帽",
+              "神秘长袍",
+              "丛林裤"
+            ],
+            "role": "玻璃大炮",
+            "best": true
+          },
+          {
+            "name": "魔法帽",
+            "pieces": [
+              "魔法帽"
+            ],
+            "slot": "head"
+          },
+          {
+            "name": "钻石长袍",
+            "pieces": [
+              "钻石长袍"
+            ],
+            "slot": "body"
+          }
+        ],
+        "weapons": [
+          "恶魔锄刀",
+          "霹雳法杖",
+          "钻石法杖",
+          "红玉法杖",
+          "魔刺",
+          "猩红魔杖"
+        ],
+        "accessories": [
+          "天界手铐",
+          "磁花",
+          "魔力再生手环"
+        ],
+        "buffs": [
+          "魔力药水",
+          "魔力再生药水",
+          "魔能药水"
+        ],
+        "other": [
+          "魔力水晶"
+        ],
+        "best": [
+          "恶魔锄刀"
+        ],
+        "note": "开局有什么用什么;恶魔锄刀最佳(地狱恶魔掉落)。防御用丛林盔甲,纯输出混搭巫师帽 + 神秘长袍 + 丛林裤;尽早吃魔力水晶(放在 other)。 仅腐化世界:魔刺;仅猩红世界:猩红魔杖。"
+      },
+      {
+        "stage": "骷髅王前",
+        "gate": "evil_boss",
+        "armor": [
+          {
+            "name": "丛林盔甲",
+            "pieces": [
+              "丛林帽",
+              "丛林衣",
+              "丛林裤"
+            ],
+            "role": "防御型",
+            "best": true
+          },
+          {
+            "name": "混搭(输出型)",
+            "pieces": [
+              "巫师帽",
+              "神秘长袍",
+              "流星护腿"
+            ],
+            "role": "输出型",
+            "best": true
+          },
+          {
+            "name": "魔法帽",
+            "pieces": [
+              "魔法帽"
+            ],
+            "slot": "head"
+          },
+          {
+            "name": "钻石长袍",
+            "pieces": [
+              "钻石长袍"
+            ],
+            "slot": "body"
+          },
+          {
+            "name": "流星盔甲",
+            "pieces": [
+              "流星头盔",
+              "流星护甲",
+              "流星护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "恶魔锄刀",
+          "灰冲击枪",
+          "蜜蜂枪",
+          "霹雳法杖",
+          "太空枪",
+          "钻石法杖",
+          "红玉法杖",
+          "猩红魔杖",
+          "天候棒"
+        ],
+        "accessories": [
+          "天界手铐",
+          "磁花",
+          "魔力再生手环"
+        ],
+        "buffs": [
+          "魔力药水",
+          "魔力再生药水",
+          "魔能药水"
+        ],
+        "other": [],
+        "best": [
+          "恶魔锄刀",
+          "灰冲击枪"
+        ],
+        "note": "wiki 阶段原文「骷髅王前」,即打完第一个 boss 之后;gate 取 evil_boss(流星盔甲要陨石,得先打邪恶 boss)。恶魔锄刀、灰冲击枪为主,流星盔甲搭配灰冲击枪。 仅猩红世界:猩红魔杖。 wiki 附注:流星盔甲(灰冲击枪)。"
+      },
+      {
+        "stage": "血肉墙前",
+        "gate": "skeletron",
+        "armor": [
+          {
+            "name": "丛林盔甲",
+            "pieces": [
+              "丛林帽",
+              "丛林衣",
+              "丛林裤"
+            ],
+            "role": "通用/防御型",
+            "best": true
+          },
+          {
+            "name": "混搭(输出型)",
+            "pieces": [
+              "巫师帽",
+              "神秘长袍",
+              "流星护腿"
+            ],
+            "role": "输出型",
+            "best": true
+          },
+          {
+            "name": "魔法帽",
+            "pieces": [
+              "魔法帽"
+            ],
+            "slot": "head"
+          },
+          {
+            "name": "钻石长袍",
+            "pieces": [
+              "钻石长袍"
+            ],
+            "slot": "body"
+          }
+        ],
+        "weapons": [
+          "恶魔锄刀",
+          "海蓝权杖",
+          "灰冲击枪",
+          "烈焰火鞭",
+          "火之花",
+          "水矢",
+          "猩红魔杖",
+          "天候棒"
+        ],
+        "accessories": [
+          "天界手铐",
+          "磁花"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水"
+        ],
+        "other": [],
+        "best": [
+          "恶魔锄刀",
+          "海蓝权杖",
+          "灰冲击枪",
+          "天界手铐",
+          "磁花"
+        ],
+        "note": "wiki 阶段原文「血肉墙前」,即打完骷髅王、能进地牢之后。海蓝权杖、恶魔锄刀、灰冲击枪;水矢、烈焰火鞭清群;防御丛林盔甲,输出混搭巫师帽 + 神秘长袍 + 流星护腿。 仅猩红世界:猩红魔杖。"
+      },
+      {
+        "stage": "机械 Boss前",
+        "gate": "wof",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "精金头饰",
+              "精金胸甲",
+              "禁戒裤"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "钛金面具",
+              "精金胸甲",
+              "禁戒裤"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "精金盔甲",
+            "pieces": [
+              "精金头饰",
+              "精金胸甲",
+              "精金护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "橙冲击枪",
+          "神灯烈焰",
+          "寒霜法杖",
+          "水晶蛇",
+          "流星法杖",
+          "夺命杖",
+          "黄金雨",
+          "暗影焰妖娃",
+          "雨云魔杖",
+          "爬藤怪法杖"
+        ],
+        "accessories": [
+          "天界手铐",
+          "巫士徽章",
+          "魔力斗篷"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [
+          "橙冲击枪",
+          "神灯烈焰",
+          "夺命杖"
+        ],
+        "note": "wiki 阶段原文「机械 Boss前」,即进困难模式后。橙冲击枪、神灯烈焰为主;混搭精金头饰 + 精金胸甲 + 禁戒裤,防御换钛金面具。 仅腐化世界:爬藤怪法杖;仅猩红世界:夺命杖、黄金雨。"
+      },
+      {
+        "stage": "世纪之花前",
+        "gate": "mech_all",
+        "armor": [
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿头饰",
+              "叶绿板甲",
+              "叶绿护胫"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "混搭(进攻性)",
+            "pieces": [
+              "神圣头饰",
+              "叶绿板甲",
+              "学徒裤"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "神圣头饰",
+              "侍卫板甲",
+              "学徒裤"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣头饰",
+              "神圣板甲",
+              "神圣护胫"
+            ]
+          },
+          {
+            "name": "禁戒裤",
+            "pieces": [
+              "禁戒裤"
+            ],
+            "slot": "legs"
+          }
+        ],
+        "weapons": [
+          "毒液法杖",
+          "彩虹魔杖",
+          "橙冲击枪",
+          "暗影焰妖娃",
+          "无限智慧巨著",
+          "邪恶三叉戟",
+          "神灯烈焰",
+          "魔法竖琴",
+          "夺命杖",
+          "雨云魔杖",
+          "爬藤怪法杖"
+        ],
+        "accessories": [
+          "天界徽章",
+          "天界手铐",
+          "巫士徽章"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [
+          "毒液法杖",
+          "彩虹魔杖",
+          "橙冲击枪",
+          "暗影焰妖娃",
+          "魔法竖琴"
+        ],
+        "note": "wiki 阶段原文「世纪之花前」,即打完机械 boss 之后;gate 取 mech_all。毒液法杖、彩虹魔杖、魔法竖琴;叶绿盔甲(头饰)通用,进攻混搭神圣头饰 + 叶绿板甲 + 学徒裤。 仅腐化世界:爬藤怪法杖;仅猩红世界:夺命杖。"
+      },
+      {
+        "stage": "石巨人前",
+        "gate": "plantera",
+        "armor": [
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵面具",
+              "幽灵长袍",
+              "幽灵裤"
+            ],
+            "role": "通用"
+          },
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵兜帽",
+              "幽灵长袍",
+              "幽灵裤"
+            ],
+            "role": "防御性"
+          }
+        ],
+        "weapons": [
+          "幽灵法杖",
+          "狱火叉",
+          "胡蜂枪",
+          "毒气瓶",
+          "共鸣权杖",
+          "暗影束法杖",
+          "彩虹枪",
+          "磁球",
+          "雨云魔杖",
+          "爬藤怪法杖"
+        ],
+        "accessories": [
+          "天界徽章",
+          "天界手铐",
+          "巫士徽章"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [
+          "幽灵法杖",
+          "狱火叉",
+          "胡蜂枪",
+          "暗影束法杖"
+        ],
+        "note": "wiki 阶段原文「石巨人前」,即打完世纪之花之后。幽灵法杖、狱火叉、胡蜂枪(配蜂巢背包);幽灵盔甲面具版通用,兜帽版偏防御回血。 仅腐化世界:爬藤怪法杖。 wiki 附注:胡蜂枪(搭配蜂巢背包)、幽灵盔甲(面具)、幽灵盔甲(兜帽)。"
+      },
+      {
+        "stage": "拜月教邪教徒前",
+        "gate": "golem",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "幽灵面具",
+              "幽灵长袍",
+              "暗黑艺术家护腿"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵兜帽",
+              "幽灵长袍",
+              "幽灵裤"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵面具",
+              "幽灵长袍",
+              "幽灵裤"
+            ]
+          }
+        ],
+        "weapons": [
+          "暴雪法杖",
+          "泡泡枪",
+          "星星吉他",
+          "剃刀松",
+          "激光机枪",
+          "带电爆破炮",
+          "双足翼龙怒气",
+          "夜光",
+          "利刃台风",
+          "彩虹枪",
+          "磁球",
+          "雨云魔杖",
+          "爬藤怪法杖"
+        ],
+        "accessories": [
+          "天界徽章",
+          "天界手铐",
+          "巫士徽章"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [
+          "暴雪法杖",
+          "泡泡枪",
+          "星星吉他",
+          "剃刀松",
+          "利刃台风"
+        ],
+        "note": "wiki 阶段原文「拜月教邪教徒前」,即打完石巨人之后。暴雪法杖、泡泡枪、星星吉他、剃刀松单体,利刃台风清群;进攻混搭幽灵面具 + 幽灵长袍 + 暗黑艺术家护腿,防御用幽灵兜帽套。 仅腐化世界:爬藤怪法杖。 wiki 附注:幽灵盔甲(兜帽)、幽灵盔甲(面具)。"
+      },
+      {
+        "stage": "月亮领主前",
+        "gate": "cultist",
+        "armor": [
+          {
+            "name": "混搭(通用/进攻性)",
+            "pieces": [
+              "幽灵面具",
+              "幽灵长袍",
+              "暗黑艺术家护腿"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵兜帽",
+              "幽灵长袍",
+              "幽灵裤"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "幽灵盔甲",
+            "pieces": [
+              "幽灵面具",
+              "幽灵长袍",
+              "幽灵裤"
+            ]
+          }
+        ],
+        "weapons": [
+          "星云烈焰",
+          "星云奥秘"
+        ],
+        "accessories": [
+          "天界徽章",
+          "天界手铐",
+          "巫士徽章"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [],
+        "note": "wiki 阶段原文「月亮领主前」,即打完拜月教邪教徒之后。wiki 只列了星云烈焰和星云奥秘,盔甲、配饰、增益写明沿用「拜月教邪教徒前」,这三栏照抄上一阶段(分世界限制也同上一阶段)。"
+      },
+      {
+        "stage": "游戏末期",
+        "gate": "moonlord",
+        "armor": [
+          {
+            "name": "星云盔甲",
+            "pieces": [
+              "星云头盔",
+              "星云胸甲",
+              "星云护腿"
+            ]
+          }
+        ],
+        "weapons": [
+          "终极棱镜",
+          "月耀",
+          "星云烈焰",
+          "双足翼龙怒气",
+          "星云奥秘",
+          "利刃台风",
+          "雨云魔杖",
+          "磁球",
+          "彩虹枪",
+          "爬藤怪法杖"
+        ],
+        "accessories": [
+          "天界徽章",
+          "天界手铐",
+          "巫士徽章",
+          "奥秘花",
+          "魔力斗篷"
+        ],
+        "buffs": [
+          "魔力再生药水",
+          "魔能药水",
+          "水晶球"
+        ],
+        "other": [],
+        "best": [
+          "终极棱镜"
+        ],
+        "note": "wiki 阶段原文「游戏末期」,打完月亮领主之后。终极棱镜最佳,星云盔甲。"
+      }
+    ],
+    "summoner": [
+      {
+        "stage": "Boss前",
+        "gate": "start",
+        "armor": [
+          {
+            "name": "小雪怪皮毛外套",
+            "pieces": [
+              "小雪怪皮毛外套"
+            ],
+            "slot": "body"
+          }
+        ],
+        "weapons": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "雀杖",
+          "阿比盖尔的花",
+          "火绒狐",
+          "荆鞭",
+          "魂笞",
+          "脉管",
+          "蛛网鞭",
+          "皮鞭"
+        ],
+        "accessories": [
+          "猛爪手套"
+        ],
+        "buffs": [
+          "召唤药水"
+        ],
+        "other": [],
+        "best": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "荆鞭"
+        ],
+        "note": "仆从可混搭:吸血鬼青蛙法杖 1 个 + 小雪怪法杖 2 个;鞭子首选荆鞭;小雪怪皮毛外套加仆从数。 仅腐化世界:魂笞;仅猩红世界:脉管。 wiki 附注:吸血鬼青蛙法杖(1x)、小雪怪法杖(2x)。"
+      },
+      {
+        "stage": "骷髅王前",
+        "gate": "evil_boss",
+        "armor": [
+          {
+            "name": "黑曜石盔甲",
+            "pieces": [
+              "黑曜石逃犯帽",
+              "黑曜石风衣",
+              "黑曜石裤"
+            ],
+            "best": true
+          },
+          {
+            "name": "蜜蜂盔甲",
+            "pieces": [
+              "蜜蜂头饰",
+              "蜜蜂胸甲",
+              "蜜蜂护胫"
+            ]
+          }
+        ],
+        "weapons": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "小鬼法杖",
+          "黄蜂法杖",
+          "火绒狐",
+          "蘑菇法杖",
+          "荆鞭",
+          "星坠",
+          "眼球激光塔",
+          "弩车魔杖"
+        ],
+        "accessories": [
+          "猛爪手套",
+          "矮人项链",
+          "学徒围巾",
+          "侍卫护盾"
+        ],
+        "buffs": [
+          "召唤药水"
+        ],
+        "other": [],
+        "best": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "小鬼法杖",
+          "黄蜂法杖",
+          "火绒狐",
+          "蘑菇法杖",
+          "眼球激光塔"
+        ],
+        "note": "wiki 阶段原文「骷髅王前」,即打完第一个 boss 之后;gate 取 evil_boss(黄蜂法杖要打蜂王,小鬼法杖要狱石)。混搭仆从吸血鬼青蛙/小雪怪/小鬼/黄蜂法杖;哨兵眼球激光塔;黑曜石盔甲最佳。 wiki 附注:吸血鬼青蛙法杖(1x)、小雪怪法杖(2x)、小鬼法杖(1x)、黄蜂法杖(1x)、星坠(不建议与蘑菇法杖同时使用)。"
+      },
+      {
+        "stage": "血肉墙前",
+        "gate": "skeletron",
+        "armor": [
+          {
+            "name": "蜜蜂盔甲",
+            "pieces": [
+              "蜜蜂头饰",
+              "蜜蜂胸甲",
+              "蜜蜂护胫"
+            ]
+          },
+          {
+            "name": "黑曜石盔甲",
+            "pieces": [
+              "黑曜石逃犯帽",
+              "黑曜石风衣",
+              "黑曜石裤"
+            ]
+          }
+        ],
+        "weapons": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "小鬼法杖",
+          "火绒狐",
+          "蘑菇法杖",
+          "脊柱骨鞭",
+          "星坠",
+          "荆鞭"
+        ],
+        "accessories": [
+          "猛爪手套",
+          "矮人项链",
+          "学徒围巾",
+          "侍卫护盾"
+        ],
+        "buffs": [
+          "召唤药水",
+          "施法桌",
+          "战争桌",
+          "毒药瓶"
+        ],
+        "other": [],
+        "best": [
+          "吸血鬼青蛙法杖",
+          "小雪怪法杖",
+          "小鬼法杖",
+          "火绒狐",
+          "蘑菇法杖",
+          "脊柱骨鞭",
+          "星坠"
+        ],
+        "note": "wiki 阶段原文「血肉墙前」,即打完骷髅王之后。混搭吸血鬼青蛙 2 个 + 小雪怪 2 个 + 小鬼 1 个;鞭子脊柱骨鞭;施法桌、战争桌各加 1 个仆从/哨兵栏。 wiki 附注:吸血鬼青蛙法杖(2x)、小雪怪法杖(2x)、小鬼法杖(1x)、星坠(配合小鬼法杖)。"
+      },
+      {
+        "stage": "机械 Boss前",
+        "gate": "wof",
+        "armor": [
+          {
+            "name": "蜘蛛盔甲",
+            "pieces": [
+              "蜘蛛面具",
+              "蜘蛛胸甲",
+              "蜘蛛护胫"
+            ],
+            "role": "进攻性"
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "钛金面具",
+              "禁戒长袍",
+              "蜘蛛护胫"
+            ],
+            "role": "防御性"
+          }
+        ],
+        "weapons": [
+          "血红法杖",
+          "刃杖",
+          "蜘蛛法杖",
+          "阿比盖尔的花",
+          "鞭炮",
+          "冷鞭",
+          "蜘蛛女王法杖",
+          "藤壶法杖"
+        ],
+        "accessories": [
+          "召唤师徽章",
+          "狂战士手套",
+          "矮人项链",
+          "学徒围巾",
+          "侍卫护盾"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "诅咒焰瓶",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "血红法杖",
+          "刃杖",
+          "鞭炮",
+          "冷鞭",
+          "灵液瓶"
+        ],
+        "note": "wiki 阶段原文「机械 Boss前」,即进困难模式后。血红法杖、刃杖;鞭子鞭炮/冷鞭;进攻蜘蛛盔甲,防御混搭钛金面具 + 禁戒长袍 + 蜘蛛护胫。 仅腐化世界:诅咒焰瓶;仅猩红世界:狂战士手套、灵液瓶。"
+      },
+      {
+        "stage": "世纪之花前",
+        "gate": "mech_all",
+        "armor": [
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣兜帽",
+              "神圣板甲",
+              "神圣护胫"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿面具",
+              "叶绿板甲",
+              "叶绿护胫"
+            ],
+            "options": {
+              "head": [
+                "叶绿面具",
+                "叶绿头盔",
+                "叶绿头饰"
+              ]
+            },
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "蜘蛛盔甲",
+            "pieces": [
+              "蜘蛛面具",
+              "蜘蛛胸甲",
+              "蜘蛛护胫"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "侍卫盔甲",
+            "pieces": [
+              "侍卫大头盔",
+              "侍卫板甲",
+              "侍卫护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          }
+        ],
+        "weapons": [
+          "蜘蛛法杖",
+          "魔眼法杖",
+          "刃杖",
+          "阿比盖尔的花",
+          "血红法杖",
+          "迪朗达尔",
+          "鞭炮",
+          "蜘蛛女王法杖"
+        ],
+        "accessories": [
+          "召唤师徽章",
+          "狂战士手套",
+          "矮人项链",
+          "学徒围巾",
+          "侍卫护盾"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "诅咒焰瓶",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "蜘蛛法杖",
+          "魔眼法杖",
+          "刃杖",
+          "迪朗达尔",
+          "鞭炮",
+          "灵液瓶"
+        ],
+        "note": "wiki 阶段原文「世纪之花前」,即打完机械 boss 之后;gate 取 mech_all。蜘蛛法杖 3 个 + 魔眼法杖占满剩余栏位,或刃杖;鞭子迪朗达尔/鞭炮;通用神圣盔甲(兜帽)或叶绿盔甲,进攻蜘蛛盔甲,防御侍卫盔甲。 仅腐化世界:诅咒焰瓶;仅猩红世界:狂战士手套、灵液瓶。 wiki 附注:蜘蛛法杖(3x)、魔眼法杖(剩余的仆从栏位)。"
+      },
+      {
+        "stage": "石巨人前",
+        "gate": "plantera",
+        "armor": [
+          {
+            "name": "提基盔甲",
+            "pieces": [
+              "提基面具",
+              "提基衣",
+              "提基裤"
+            ],
+            "role": "通用/进攻性",
+            "best": true
+          },
+          {
+            "name": "混搭(防御性)",
+            "pieces": [
+              "侍卫大头盔",
+              "侍卫板甲",
+              "提基裤"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "侍卫盔甲",
+            "pieces": [
+              "侍卫大头盔",
+              "侍卫板甲",
+              "侍卫护胫"
+            ]
+          },
+          {
+            "name": "神圣盔甲",
+            "pieces": [
+              "神圣兜帽",
+              "神圣板甲",
+              "神圣护胫"
+            ]
+          },
+          {
+            "name": "叶绿盔甲",
+            "pieces": [
+              "叶绿面具",
+              "叶绿板甲",
+              "叶绿护胫"
+            ],
+            "options": {
+              "head": [
+                "叶绿面具",
+                "叶绿头盔",
+                "叶绿头饰"
+              ]
+            }
+          }
+        ],
+        "weapons": [
+          "致命球法杖",
+          "沙漠虎杖",
+          "魔眼法杖",
+          "刃杖",
+          "晨星",
+          "花儿的粗暴展示",
+          "寒霜九头蛇法杖",
+          "蜘蛛女王法杖"
+        ],
+        "accessories": [
+          "召唤师徽章",
+          "大力士甲虫",
+          "矮人项链",
+          "狂战士手套",
+          "学徒围巾",
+          "侍卫护盾"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "致命球法杖",
+          "沙漠虎杖",
+          "灵液瓶",
+          "大瓶毒液"
+        ],
+        "note": "wiki 阶段原文「石巨人前」,即打完世纪之花之后。致命球法杖、沙漠虎杖;哨兵寒霜九头蛇法杖;提基盔甲最佳,防御混搭侍卫大头盔 + 侍卫板甲 + 提基裤。 仅猩红世界:狂战士手套、灵液瓶。"
+      },
+      {
+        "stage": "拜月教邪教徒前",
+        "gate": "golem",
+        "armor": [
+          {
+            "name": "提基盔甲",
+            "pieces": [
+              "提基面具",
+              "提基衣",
+              "提基裤"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "阴森盔甲",
+            "pieces": [
+              "阴森头盔",
+              "阴森胸甲",
+              "阴森护腿"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士盔甲",
+            "pieces": [
+              "英灵殿骑士头盔",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士胸甲",
+            "pieces": [
+              "英灵殿骑士胸甲"
+            ],
+            "slot": "body"
+          }
+        ],
+        "weapons": [
+          "泰拉棱镜",
+          "外星法杖",
+          "暴风雨法杖",
+          "万花筒",
+          "电鳗",
+          "晨星",
+          "暗黑收割",
+          "弩车法杖",
+          "爆炸机关法杖",
+          "蜘蛛女王法杖",
+          "闪电光环法杖",
+          "寒霜九头蛇法杖"
+        ],
+        "accessories": [
+          "召唤师徽章",
+          "大力士甲虫",
+          "甲虫莎草纸",
+          "死灵卷轴",
+          "矮人项链",
+          "狂战士手套"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "泰拉棱镜",
+          "万花筒",
+          "电鳗",
+          "弩车法杖",
+          "爆炸机关法杖",
+          "灵液瓶",
+          "大瓶毒液"
+        ],
+        "note": "wiki 阶段原文「拜月教邪教徒前」,即打完石巨人之后。泰拉棱镜最佳但要白天打光之女皇(一击必死,极难),次选外星法杖;鞭子万花筒;盔甲通用提基、进攻阴森、防御英灵殿骑士。wiki 注:英灵殿骑士胸甲可单穿,头腿换加仆从的部件。 仅猩红世界:狂战士手套、灵液瓶。"
+      },
+      {
+        "stage": "月亮领主前",
+        "gate": "cultist",
+        "armor": [
+          {
+            "name": "提基盔甲",
+            "pieces": [
+              "提基面具",
+              "提基衣",
+              "提基裤"
+            ],
+            "role": "通用",
+            "best": true
+          },
+          {
+            "name": "阴森盔甲",
+            "pieces": [
+              "阴森头盔",
+              "阴森胸甲",
+              "阴森护腿"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士盔甲",
+            "pieces": [
+              "英灵殿骑士头盔",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士胸甲",
+            "pieces": [
+              "英灵殿骑士胸甲"
+            ],
+            "slot": "body"
+          }
+        ],
+        "weapons": [
+          "星尘之龙法杖",
+          "泰拉棱镜",
+          "星尘细胞法杖",
+          "星座",
+          "鞭炮"
+        ],
+        "accessories": [
+          "召唤师徽章",
+          "大力士甲虫",
+          "甲虫莎草纸",
+          "死灵卷轴",
+          "矮人项链",
+          "狂战士手套"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "星尘之龙法杖",
+          "泰拉棱镜"
+        ],
+        "note": "wiki 阶段原文「月亮领主前」,即打完拜月教邪教徒之后。星尘之龙法杖、泰拉棱镜;wiki 本阶段只列武器,盔甲、配饰、增益写明沿用「拜月教邪教徒前」,这三栏照抄上一阶段(分世界限制也同上一阶段)。"
+      },
+      {
+        "stage": "游戏末期",
+        "gate": "moonlord",
+        "armor": [
+          {
+            "name": "星尘盔甲",
+            "pieces": [
+              "星尘头盔",
+              "星尘板甲",
+              "星尘护腿"
+            ],
+            "role": "进攻性",
+            "best": true
+          },
+          {
+            "name": "英灵殿骑士盔甲",
+            "pieces": [
+              "英灵殿骑士头盔",
+              "英灵殿骑士胸甲",
+              "英灵殿骑士护胫"
+            ],
+            "role": "防御性",
+            "best": true
+          }
+        ],
+        "weapons": [
+          "星尘之龙法杖",
+          "泰拉棱镜",
+          "星尘细胞法杖",
+          "支配之鞭",
+          "鞭炮",
+          "月亮传送门法杖",
+          "七彩水晶法杖",
+          "弩车法杖"
+        ],
+        "accessories": [
+          "甲虫莎草纸",
+          "召唤师徽章",
+          "大力士甲虫",
+          "死灵卷轴",
+          "矮人项链",
+          "狂战士手套"
+        ],
+        "buffs": [
+          "灵液瓶",
+          "大瓶毒液",
+          "召唤药水",
+          "施法桌",
+          "战争桌"
+        ],
+        "other": [],
+        "best": [
+          "星尘之龙法杖",
+          "泰拉棱镜",
+          "月亮传送门法杖",
+          "灵液瓶"
+        ],
+        "note": "wiki 阶段原文「游戏末期」,打完月亮领主之后。星尘之龙法杖/泰拉棱镜 + 月亮传送门法杖;进攻星尘盔甲(wiki 注:配鞭炮时头换提基面具),防御英灵殿骑士盔甲。 仅猩红世界:狂战士手套、灵液瓶。"
+      }
+    ]
+  }
+}

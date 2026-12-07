@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Perception/MapRect.cs" />
+    <Compile Include="../../Perception/TerrainSymbols.cs" />
+    <Compile Include="../../Perception/MapSearch.cs" />
+    <Compile Include="../../Perception/FindTreasures.cs" />
+    <Compile Include="Program.cs.txt" />
+  </ItemGroup>
+</Project>

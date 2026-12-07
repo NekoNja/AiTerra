@@ -1,0 +1,172 @@
+using System;
+using AiTerra;
+
+static class Program
+{
+    static int passed, failed;
+    static void Test(string name, Action test)
+    {
+        try { test(); passed++; Console.WriteLine("PASS " + name); }
+        catch (Exception error) { failed++; Console.WriteLine("FAIL " + name + ": " + error.Message); }
+    }
+    static void Check(bool value, string why) { if (!value) throw new Exception(why); }
+    static LightFrame F(uint tick, float? light = 20, bool ground = true, bool busy = false,
+        bool automatic = true, float vx = 0, bool ready = true, bool heldTorch = false, int x = 0) =>
+        new(tick, automatic, ground, busy, ready, vx, x, 0, light, heldTorch);
+    static LiquidLightFrame W(uint tick, bool busy = false, bool stock = true, float? light = 20,
+        bool near = false, bool spawned = false, bool liquid = true, bool automatic = true, bool ready = true) =>
+        new(tick, automatic, liquid, busy, ready, stock, light, near, spawned);
+    static void Darken(LightingController c, Host h)
+    { c.Tick(F(0), h); c.Tick(F(12), h); c.Tick(F(24), h); }
+    static void FinishPlaced(LightingController c, Host h, float? after = 60)
+    {
+        Darken(c, h);
+        for (uint t = 25; t <= 80; t++)
+        {
+            if (h.Uses > 0) h.Placed = true;
+            c.Tick(F(t, h.Placed ? after : 20), h);
+        }
+    }
+    public static int Main()
+    {
+        Test("bright rooms consume nothing", () => {
+            var c = new LightingController(); var h = new Host();
+            for (uint t=0; t<300; t++) c.Tick(F(t, 70),h);
+            Check(h.Acquires==0 && h.Uses==0, "started while bright");
+        });
+        Test("short dark flicker does not trigger", () => {
+            var c=new LightingController(); var h=new Host(); c.Tick(F(0),h); c.Tick(F(12),h); c.Tick(F(24,60),h);
+            Check(!c.Pending && h.Acquires==0,"flicker latched");
+        });
+        Test("24 real ticks of darkness request lighting", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h);
+            Check(c.OwnsControls && h.Acquires==1,"no ownership");
+        });
+        Test("duplicate paused snapshots do not accumulate darkness", () => {
+            var c=new LightingController(); var h=new Host(); for(int i=0;i<100;i++) c.Tick(F(0),h);
+            Check(!c.Pending && h.Acquires==0,"paused clock advanced");
+        });
+        Test("missing light is unknown, not darkness", () => {
+            var c=new LightingController(); var h=new Host(); for(uint t=0;t<150;t++) c.Tick(F(t,null),h);
+            Check(h.Acquires==0 && c.Reason=="light_unavailable","unknown treated as dark");
+        });
+        Test("airborne action finishes before lighting", () => {
+            var c=new LightingController(); var h=new Host();
+            for(uint t=0;t<40;t++) c.Tick(F(t,ground:false),h);
+            Check(c.Pending && h.Acquires==0,"interrupted air"); c.Tick(F(40),h); Check(h.Acquires==1,"did not acquire after landing");
+        });
+        Test("rope/build atomic action is never preempted", () => {
+            var c=new LightingController(); var h=new Host(); for(uint t=0;t<70;t++) c.Tick(F(t,busy:true),h);
+            Check(h.Acquires==0 && h.Uses==0,"stole hand");
+        });
+        Test("no stock never claims controls", () => {
+            var c=new LightingController(); var h=new Host { Available=false, Why="no_torches" }; Darken(c,h);
+            Check(h.Acquires==0 && c.Reason=="no_torches" && !c.Pending,"no stock held nav boundary");
+        });
+        Test("cannot place is deferred, never reported unreachable", () => {
+            var c=new LightingController(); var h=new Host {Available=false}; Darken(c,h);
+            Check(c.Reason=="no_reachable_spot" && c.Outcome!="placed" && h.Acquires==0,"false success");
+        });
+        Test("placing waits for three stable frames", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h);
+            for(uint t=25;t<30;t++) c.Tick(F(t,vx:2),h);
+            Check(h.Uses==0,"placed while moving"); for(uint t=30;t<35;t++) c.Tick(F(t),h);
+            Check(h.Uses>0,"never placed after stopping");
+        });
+        Test("placement request alone never counts as placed", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h); for(uint t=25;t<130;t++) c.Tick(F(t),h);
+            Check(c.Placed==0 && c.Outcome=="not_placed" && h.Rejects==1 && !c.OwnsControls,"unverified placement passed");
+        });
+        Test("target changes before use aborts and releases", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h); h.Legal=false;
+            for(uint t=25;t<29;t++) c.Tick(F(t),h);
+            Check(c.Placed==0 && c.Outcome=="target_changed" && h.Releases==1,"overwrote changed target");
+        });
+        Test("world tile and measured light prove separate results", () => {
+            var c=new LightingController(); var h=new Host(); FinishPlaced(c,h);
+            Check(c.Placed==1 && c.Outcome=="placed_lit" && c.After==60 && h.Restores==1 && h.Releases==1,"bad completion");
+        });
+        Test("poor lighting gain cannot carpet same location", () => {
+            var c=new LightingController(); var h=new Host(); FinishPlaced(c,h,20);
+            for(uint t=81;t<1000;t++) c.Tick(F(t),h);
+            Check(c.Placed==1 && h.Acquires==1 && c.Outcome=="placed_low_gain","repeated low gain placement");
+        });
+        Test("unavailable post-light never claims illumination", () => {
+            var c=new LightingController(); var h=new Host(); FinishPlaced(c,h,null);
+            Check(c.Placed==1 && c.Outcome=="placed_effect_unknown","unknown promoted to lit");
+        });
+        Test("manual override releases without issuing a hand action", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h);
+            Check(!c.Tick(F(25,automatic:false),h) && !c.OwnsControls && h.Releases==1 && h.Uses==0,"manual ignored");
+        });
+        Test("knockback gives navigation the same tick back", () => {
+            var c=new LightingController(); var h=new Host(); Darken(c,h);
+            Check(!c.Tick(F(25,ground:false),h) && !c.OwnsControls && h.Releases==1,"kept airborne inputs");
+        });
+        Test("holding a torch cannot validate its permanent lighting gain", () => {
+            var c=new LightingController(); var h=new Host(); c.Request();
+            c.Tick(F(0,heldTorch:true),h);
+            for(uint t=1;t<70;t++) { if(h.Uses>0) h.Placed=true; c.Tick(F(t,h.Placed?60:20,heldTorch:true),h); }
+            Check(c.Outcome=="placed_effect_unknown","hand light counted as permanent");
+        });
+        Test("liquid entry prefers holding, without consuming", () => {
+            var p=new LiquidLightPolicy(); Check(p.Tick(W(0))==LiquidLightAction.Hold && p.Thrown==0,"not held");
+        });
+        Test("dark water holds first then prepares durable light", () => {
+            var p=new LiquidLightPolicy(); Check(p.Tick(W(0))==LiquidLightAction.Hold,"did not hold first");
+            Check(p.Tick(W(23))==LiquidLightAction.Hold,"threw before holding grace");
+            Check(p.Tick(W(24))==LiquidLightAction.Throw,"no underwater fallback");
+        });
+        Test("combat/mining/placement wins against underwater lighting", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0));
+            for(uint t=1;t<100;t++) Check(p.Tick(W(t,busy:true))==LiquidLightAction.None,"hand stolen");
+            Check(p.Thrown==0,"invented throw");
+        });
+        Test("dark water hand work queues one fallback throw at a gap", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0)); p.Tick(W(1,busy:true));
+            Check(p.Tick(W(24))==LiquidLightAction.Throw,"missing fallback"); p.Attempt(24);
+            Check(p.Tick(W(25))==LiquidLightAction.None && p.Thrown==0,"request counted as spawn");
+            p.Tick(W(26,spawned:true,near:true)); Check(p.Thrown==1 && p.Outcome=="thrown","spawn not counted");
+        });
+        Test("unconfirmed glowstick throw backs off", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0)); p.Tick(W(1,busy:true)); p.Attempt(24);
+            p.Tick(W(84)); Check(p.Thrown==0 && p.Outcome=="throw_unconfirmed","false throw");
+            p.Tick(W(85,busy:true)); Check(p.Tick(W(86))!=LiquidLightAction.Throw,"retry spam");
+        });
+        Test("existing nearby glowstick avoids redundant throws", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0)); p.Tick(W(1,busy:true,near:true));
+            Check(p.Tick(W(24,near:true))==LiquidLightAction.Hold,"duplicate throw");
+        });
+        Test("bright water still holds but does not waste fallback", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0,light:80)); p.Tick(W(1,busy:true,light:80));
+            Check(p.Tick(W(24,light:80))==LiquidLightAction.Hold,"bright water throw");
+        });
+        Test("no glowstick does not block underwater hand work", () => {
+            var p=new LiquidLightPolicy(); Check(p.Tick(W(0,stock:false))==LiquidLightAction.None,"invented stock");
+        });
+        Test("liquid lighting respects item animation", () => {
+            var p=new LiquidLightPolicy(); Check(p.Tick(W(0,ready:false))==LiquidLightAction.None,"swapped animated item");
+        });
+        Test("leaving liquid or manual override restores normal arbitration", () => {
+            var p=new LiquidLightPolicy(); p.Tick(W(0));
+            Check(p.Tick(W(1,liquid:false))==LiquidLightAction.None,"held outside liquid");
+            Check(p.Tick(W(2,automatic:false))==LiquidLightAction.None,"ignored manual");
+        });
+        Console.WriteLine($"pass={passed} fail={failed}"); return failed==0?0:1;
+    }
+
+    sealed class Host : ILightingHost
+    {
+        public bool Available=true, Legal=true, Placed;
+        public string Why="no_reachable_spot";
+        public int Acquires, Uses, Restores, Releases, Rejects;
+        public bool Choose(out TorchSpot spot,out string reason) { spot=new(2,0,8,4,2); reason=Why; return Available; }
+        public bool Acquire() { Acquires++; return true; }
+        public bool CanPlace(TorchSpot spot)=>Legal;
+        public bool IsPlaced(TorchSpot spot)=>Placed;
+        public void Hold(TorchSpot spot,bool use) { if(use) Uses++; }
+        public void RestoreHand()=>Restores++;
+        public void Release()=>Releases++;
+        public void Reject(TorchSpot spot,uint tick)=>Rejects++;
+    }
+}
